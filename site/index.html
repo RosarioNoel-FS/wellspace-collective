@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wellspace Collective — Space to heal. Room to grow.</title>
+<meta name="claude:search" content="Website draft for The Wellspace Collective, a therapy practice in New York. A short video walks through a door into a sunlit room, then the page scrolls through specialties, a mission statement, the team, how it works, insurance and a contact form. Warm cream, green and gold design with serif headings. A therapist website mock-up.">
+<meta name="description" content="Inclusive, culturally responsive therapy for children, teens, adults, couples and families across New York.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root { --forest: #2f4a3c; --teal: #1f4f50; --sage: #a9b8a0; --cream: #f7f2e9; --beige: #ebe2d2; --gold: #b89a5a; --pale-gold: #e6d3a3; --ink: #1f2a24; --arch: 999px 999px 14px 14px; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font: 17px/1.65 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  /* faint paper grain over everything */
+  body::before { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  h1, h2, h3, .serif { font-family: Fraunces, Georgia, serif; font-weight: 300; line-height: 1.04; letter-spacing: -.02em; }
+  h1 { font-size: clamp(46px, 7.4vw, 112px); }
+  h2 { font-size: clamp(38px, 5.4vw, 78px); }
+  em { font-style: italic; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 6vw; }
+  .l { display: block; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px; background: var(--forest); color: var(--cream); font: 500 16px/1 "DM Sans", sans-serif; text-decoration: none; border: 1px solid var(--forest); cursor: pointer; transition: background .3s, color .3s; }
+  .btn::after { content: "→"; transition: transform .3s; }
+  .btn:hover { background: var(--teal); } .btn:hover::after { transform: translateX(5px); }
+  .btn.ghost { background: transparent; color: var(--forest); } .btn.ghost:hover { background: var(--forest); color: var(--cream); }
+  .ph { display: inline-block; background: #ffe14d; color: #000; font: 600 12px/1.4 "DM Sans", sans-serif; padding: 2px 7px; border-radius: 3px; margin: 8px 0; letter-spacing: 0; }
+
+  /* header: clear over the hero, becomes a slim cream bar once you scroll past it */
+  header { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 24px 6vw; opacity: 0; transition: opacity .9s, padding .4s, background .4s, box-shadow .4s; }
+  .ready header { opacity: 1; }
+  .past header { padding: 10px 6vw; background: rgba(247,242,233,.9); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(31,42,36,.08); }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: Fraunces, serif; font-size: 18px; line-height: 1.05; letter-spacing: .06em; text-transform: uppercase; }
+  .logo svg { width: 38px; height: 38px; stroke: var(--gold); fill: none; stroke-width: 1.6; transition: width .4s, height .4s; }
+  .past .logo svg { width: 30px; height: 30px; }
+  nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; padding: 10px 22px; border-radius: 999px; background: rgba(247,242,233,.82); backdrop-filter: blur(8px); transition: background .4s; }
+  .past nav { background: transparent; backdrop-filter: none; }
+  nav a { text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .3s; }
+  nav a:hover { background-size: 100% 1px; }
+  @media (max-width: 860px) { nav { display: none; } }
+
+  /* hero: the walk-in plays once, the words arrive, then the room keeps gently moving */
+  #hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #2b3a31; }
+  #hero video, #hero .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+  #hero.tall video, #hero.tall .still { object-position: 50% 50%; }
+  #hero .still, #hero .loop { opacity: 0; transition: opacity 1s; }
+  #hero.static .still, #hero.alive .loop { opacity: 1; }
+  #hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(247,242,233,.95) 0%, rgba(247,242,233,.8) 36%, transparent 62%); opacity: 0; transition: opacity 1.4s; pointer-events: none; }
+  #hero.words::after { opacity: 1; }
+  .copy p, .copy .row, .copy .l { opacity: 0; transform: translateY(18px); transition: opacity 1s, transform 1s cubic-bezier(.2,.7,.2,1); }
+  #hero.words .copy p, #hero.words .copy .row, #hero.words .copy .l { opacity: 1; transform: none; }
+  .copy { position: absolute; z-index: 2; left: 6vw; top: 50%; translate: 0 -44%; max-width: min(680px, 88vw); }
+  #hero.words .l + .l { transition-delay: 1s; }
+  #hero.words .copy p { transition-delay: 1.9s; }
+  #hero.words .copy .row { transition-delay: 2.3s; }
+  .grow { position: relative; white-space: nowrap; font-style: italic; }
+  .grow svg { position: absolute; left: -2%; bottom: -.2em; width: 104%; height: .3em; overflow: visible; }
+  .grow path { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s 1.5s ease-out; }
+  #hero.words .grow path { stroke-dashoffset: 0; }
+  .copy p { margin-top: 30px; font-size: clamp(17px, 1.45vw, 21px); max-width: 28em; }
+  .copy .row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-aspect-ratio: 1/1) {
+    #hero::after { background: linear-gradient(180deg, rgba(247,242,233,.85) 0%, transparent 16%), linear-gradient(0deg, rgba(247,242,233,.96) 0%, rgba(247,242,233,.85) 42%, transparent 66%); }
+    .copy { top: auto; bottom: 5svh; translate: none; }
+  }
+
+  /* sections */
+  section { padding: clamp(90px, 13vw, 190px) 0; position: relative; }
+  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(30px, 7vw, 120px); align-items: end; }
+  .lead { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.55; }
+
+  /* arch images: the picture sits a little oversized inside its arch so it can drift as you scroll */
+  .arch { border-radius: var(--arch); overflow: hidden; aspect-ratio: 3/4; background: var(--beige); }
+  .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* specialties: big rows on the left, the matching photo held on the right */
+  .spec { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 7vw, 120px); align-items: start; }
+  .spec h2 { margin-bottom: clamp(36px, 5vw, 70px); }
+  .srow { border-top: 1px solid rgba(184,154,90,.55); padding: 26px 0 28px; transition: opacity .5s; }
+  .srow:last-of-type { border-bottom: 1px solid rgba(184,154,90,.55); }
+  .srow h3 { font-size: clamp(27px, 3.3vw, 48px); transition: transform .5s cubic-bezier(.2,.7,.2,1), color .5s; }
+  .srow p { margin-top: 8px; max-width: 30em; }
+  .srow .arch { margin-top: 20px; max-width: 420px; }
+  .frame { position: sticky; top: 13vh; height: 74vh; max-height: 720px; aspect-ratio: 3/4; margin-left: auto; border-radius: var(--arch); overflow: hidden; background: var(--beige); }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .9s, transform 1.6s cubic-bezier(.2,.7,.2,1); }
+  .frame img.on { opacity: 1; transform: none; }
+  @media (min-width: 901px) {
+    .srow .arch { display: none; }
+    .spec.live .srow { opacity: .38; }
+    .spec.live .srow.on { opacity: 1; }
+    .srow.on h3 { transform: translateX(14px); color: var(--forest); font-style: italic; }
+  }
+  @media (max-width: 900px) { .two, .spec { grid-template-columns: 1fr; align-items: start; } .frame { display: none; } }
+
+  /* mission: one sentence, lit word by word as you scroll through it */
+  #mission { background: var(--forest); color: var(--cream); height: 260vh; padding: 0; }
+  #mission .pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: center; }
+  #mission p { font-size: clamp(34px, 6vw, 96px); max-width: 15em; }
+  #mission .w { opacity: .16; transition: opacity .5s; }
+  #mission .w.lit { opacity: 1; }
+  #mission em { color: var(--pale-gold); }
+  .pillars { background: var(--forest); color: var(--cream); padding-top: 0; }
+  .pillars .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(26px, 4vw, 60px); }
+  .pillars .grid > div { border-top: 1px solid rgba(230,211,163,.5); padding-top: 22px; }
+  .pillars h3 { font-size: 28px; color: var(--pale-gold); margin-bottom: 10px; }
+
+  #team .arch { max-width: 460px; }
+  #team .arch img { object-position: 50% 30%; }
+  ol.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: clamp(26px, 3vw, 48px); margin-top: clamp(44px, 6vw, 90px); counter-reset: s; }
+  ol.steps li { counter-increment: s; border-top: 1px solid rgba(184,154,90,.55); padding-top: 18px; }
+  ol.steps li::before { content: counter(s); display: block; font: italic 300 64px/1 Fraunces, serif; color: var(--gold); margin-bottom: 18px; }
+  ol.steps h3 { font-size: 28px; margin-bottom: 6px; }
+  #insurance { background: var(--beige); }
+  #contact { background: var(--teal); color: var(--cream); }
+  form { display: grid; gap: 22px; }
+  label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+  input, select { font: 400 18px/1.4 "DM Sans", sans-serif; padding: 10px 0; border: 0; border-bottom: 1px solid rgba(247,242,233,.5); background: transparent; color: var(--cream); border-radius: 0; transition: border-color .3s; }
+  input:focus-visible, select:focus-visible { outline: 0; border-bottom-color: var(--pale-gold); box-shadow: 0 2px 0 var(--pale-gold); }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23e6d3a3' stroke-width='1.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") right 4px center no-repeat; padding-right: 30px; }
+  select option { color: var(--ink); }
+  #contact .btn { background: var(--pale-gold); border-color: var(--pale-gold); color: var(--ink); justify-self: start; }
+  #contact .btn:hover { background: var(--cream); }
+  .crisis { margin-top: 30px; font-size: 15px; padding: 18px 20px; border: 1px solid rgba(230,211,163,.45); border-radius: 14px; max-width: 30em; }
+  footer { padding: 70px 0 36px; font-size: 15px; background: var(--ink); color: #cfd6cf; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  footer .serif { font-size: 34px; color: var(--cream); }
+  footer ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--pale-gold); }
+  footer .fine { margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; }
+  @media (max-width: 760px) { footer .cols { grid-template-columns: 1fr; } }
+
+  /* scroll motion (browsers without scroll timelines simply show everything in place) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .rv, h2 .l { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 50%; }
+      h2 .l:nth-child(2) { animation-range: entry 15% entry 60%; }
+      h2 .l:nth-child(3) { animation-range: entry 25% entry 70%; }
+      .arch.open { animation: open linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+      .arch.open img { animation: drift linear both; animation-timeline: view(); scale: 1.18; }
+      @keyframes rise { from { opacity: 0; transform: translateY(46px); } }
+      @keyframes open { from { clip-path: inset(46% 16% 0 16% round 999px 999px 14px 14px); } to { clip-path: inset(0 0 0 0 round 999px 999px 14px 14px); } }
+      @keyframes drift { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#hero" aria-label="The Wellspace Collective, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 38V20a15 15 0 0 1 30 0v18M11 38V21a9 9 0 0 1 18 0v17M17 38V22a3 3 0 0 1 6 0v16"/></svg>
+    <span>The Wellspace<br>Collective</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#about">About</a><a href="#specialties">Specialties</a><a href="#team">Team</a><a href="#insurance">Insurance</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="hero" style="padding:0">
+  <video class="walk" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="loop" muted playsinline loop preload="none" aria-hidden="true"></video>
+  <img class="still" src="media/room.jpg" alt="A sunlit therapy room with a soft armchair, a small wooden table and green plants">
+  <div class="copy">
+    <h1><span class="l">Space to heal.</span>
+    <span class="l">Room to <span class="grow">grow.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 7 C 25 1, 60 1, 99 5"/></svg></span></span></h1>
+    <p>Inclusive therapy for children, teens, adults, couples and families across New York.</p>
+    <div class="row"><a class="btn" href="#contact">Book a consultation</a><a class="btn ghost" href="#specialties">What we help with</a></div>
+  </div>
+</section>
+
+<main>
+<section id="about">
+  <div class="wrap two">
+    <h2><span class="l">A therapy space</span><span class="l">that sees the</span><span class="l"><em>full you.</em></span></h2>
+    <div class="rv">
+      <p class="lead">The Wellspace Collective is a group therapy practice offering culturally responsive, affirming and personal care.</p>
+      <p style="margin-top:16px">Diverse backgrounds, identities, abilities and life experiences are respected and celebrated here. Our care is compassionate, collaborative and grounded in evidence.</p>
+    </div>
+  </div>
+</section>
+
+<section id="specialties" style="padding-top:0">
+  <div class="wrap spec">
+    <div>
+      <h2><span class="l">Support for life's</span><span class="l">many <em>chapters.</em></span></h2>
+      <div class="srow" tabindex="0"><h3>Anxiety &amp; Depression</h3><p>Relief, balance and renewed hope.</p>
+        <div class="arch open"><img loading="lazy" src="media/s-calm.jpg" alt="Morning light and leaf shadows on a linen curtain"></div></div>
+      <div class="srow" tabindex="0"><h3>ADHD &amp; Executive Functioning</h3><p>Build focus, organization and confidence.</p>
+        <div class="arch open"><img loading="lazy" src="media/s-focus.jpg" alt="A tidy wooden table with a laptop, notebook and pen"></div></div>
+      <div class="srow" tabindex="0"><h3>Children &amp; Parenting</h3><p>Support for children, teens and the whole family.</p>
+        <div class="arch open"><img loading="lazy" src="media/s-kids.jpg" alt="A children's corner with picture books and a soft toy rabbit"></div></div>
+      <div class="srow" tabindex="0"><h3>Trauma &amp; Healing</h3><p>Process, rebuild and reclaim a sense of safety.</p>
+        <div class="arch open"><img loading="lazy" src="media/s-mug.jpg" alt="Hands holding a warm mug of tea under a knitted blanket"></div></div>
+      <div class="srow" tabindex="0"><h3>Couples Therapy</h3><p>Strengthen connection, communication and trust.</p>
+        <div class="arch open"><img loading="lazy" src="media/s-couples.jpg" alt="Two armchairs turned toward each other in morning light"></div></div>
+      <div class="srow" tabindex="0"><h3>Cultural Identity &amp; Life Transitions</h3><p>Navigate identity, belonging, change and what's next.</p>
+        <div class="arch open"><img loading="lazy" src="media/s-identity.jpg" alt="A handwoven throw draped over a soft armchair"></div></div>
+      <span class="ph">specialty list is from the mock-up; needs her confirmation</span>
+    </div>
+    <div class="frame" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="mission" aria-label="Our belief">
+  <div class="pin"><div class="wrap">
+    <p class="serif">We believe mental health care should not be a privilege, but a resource <em>for all.</em></p>
+  </div></div>
+</section>
+<section class="pillars">
+  <div class="wrap grid">
+    <div class="rv"><h3>Diverse clinicians</h3><p>Therapists with different cultural backgrounds, languages, specialties and approaches.</p></div>
+    <div class="rv"><h3>Virtual therapy</h3><p>Secure online sessions from anywhere in New York.</p></div>
+    <div class="rv"><h3>Built to be within reach</h3><p>We are working toward accepting Medicaid and commercial insurance.</p></div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap two" style="align-items:center">
+    <div class="arch open"><img loading="lazy" src="media/founder.jpg" alt="The founder of The Wellspace Collective, smiling, in an office with plants and books"></div>
+    <div>
+      <h2><span class="l">Find a therapist</span><span class="l">who fits <em>you.</em></span></h2>
+      <p class="lead rv" style="margin-top:24px">Our team is growing. We are bringing together clinicians with different backgrounds and specialties so you can find someone who truly understands you.</p>
+      <span class="ph">founder's name, credentials and short bio go here</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="l">A simple way</span><span class="l">to get <em>started.</em></span></h2>
+    <ol class="steps">
+      <li class="rv"><h3>Connect</h3><p>Reach out through the form or book a consultation.</p></li>
+      <li class="rv"><h3>Match</h3><p>We learn what you need and match you with a therapist who fits.</p></li>
+      <li class="rv"><h3>Begin</h3><p>Start therapy online, in a safe and supportive space.</p></li>
+      <li class="rv"><h3>Grow</h3><p>Build insight, resilience and tools that last.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="insurance">
+  <div class="wrap two">
+    <h2><span class="l">Quality care</span><span class="l">that's <em>within reach.</em></span></h2>
+    <div class="rv">
+      <p class="lead">We are in the process of joining Medicaid and commercial insurance plans. Ask us where things stand for your plan when you reach out.</p>
+      <span class="ph">list plans by name only once credentialing is approved</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap two" style="align-items:start">
+    <div>
+      <h2><span class="l">Reach out</span><span class="l"><em>today.</em></span></h2>
+      <p class="lead rv" style="margin-top:24px; max-width:22em">Have a question or ready to get started? We're here to help you take the next step.</p>
+      <p class="crisis rv">If you are in crisis or thinking about harming yourself, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) or call 911. This form is not monitored for emergencies.</p>
+    </div>
+    <form class="rv" onsubmit="return false">
+      <label>Your name <input name="name" autocomplete="name" required></label>
+      <label>Your email <input name="email" type="email" autocomplete="email" required></label>
+      <label>What are you looking for?
+        <select name="topic"><option>Therapy for myself</option><option>Therapy for my child or teen</option><option>Couples or family therapy</option><option>A general question</option></select>
+      </label>
+      <label>Best time to reach you (optional) <input name="when"></label>
+      <button class="btn" type="submit">Send inquiry</button>
+      <span class="ph">form not connected yet; please don't collect health details here until it uses a HIPAA-compliant intake tool</span>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><p class="serif">Space to heal.<br><em>Room to grow.</em></p></div>
+    <ul><li><a href="#about">About</a></li><li><a href="#specialties">Specialties</a></li><li><a href="#team">Team</a></li><li><a href="#insurance">Insurance</a></li><li><a href="#contact">Contact</a></li></ul>
+    <div><p>Online therapy across New York</p><span class="ph">email and phone to come</span></div>
+  </div>
+  <p class="fine">© 2026 The Wellspace Collective. If you are in crisis, call or text 988.</p>
+</div></footer>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hero: play the walk-in once, bring the words in near the end, then cross-fade to the gently moving room.
+// Upright screens get the upright clip and hold its last frame; wide screens get the wide clip, then the loop.
+const hero = $('#hero'), walk = $('.walk'), loop = $('.loop'), tall = matchMedia('(max-aspect-ratio: 4/5)').matches;
+hero.classList.toggle('tall', tall);
+if (tall) $('.still').src = 'media/room-tall.jpg';
+walk.src = tall ? 'media/walkin-tall.mp4' : 'media/walkin.mp4';
+const words = () => { hero.classList.add('words'); document.body.classList.add('ready'); };
+const still = () => { hero.classList.add('static'); words(); };           // no clip: show the room photo and the words
+if (calm) still();
+else {
+  walk.addEventListener('timeupdate', () => { if (walk.currentTime > walk.duration - 1.2) words(); });
+  walk.addEventListener('ended', () => { words(); if (tall) return; loop.src = 'media/loop.mp4'; loop.play().then(() => hero.classList.add('alive')).catch(() => {}); });
+  walk.addEventListener('error', still);
+  walk.play().catch(still);                                                // autoplay blocked (e.g. Low Power Mode)
+}
+new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-80px 0px 0px' }).observe(hero);
+
+// Specialties: each row's photo is copied into the held frame; hovering, focusing or scrolling to a row shows its photo.
+const spec = $('.spec'), rows = $$('.srow'), frame = $('.frame');
+const shots = rows.map(r => { const im = $('img', r).cloneNode(); im.alt = ''; im.loading = 'eager'; frame.append(im); return im; });
+const pick = i => { rows.forEach((r, j) => r.classList.toggle('on', j === i)); shots.forEach((s, j) => s.classList.toggle('on', j === i)); };
+rows.forEach((r, i) => { r.addEventListener('mouseenter', () => pick(i)); r.addEventListener('focus', () => pick(i)); });
+const mid = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pick(rows.indexOf(e.target)); }), { rootMargin: '-48% 0px -48%' });
+rows.forEach(r => mid.observe(r));
+spec.classList.add('live'); pick(0);
+
+// Mission: split the sentence into words and light them as the section scrolls through.
+const mission = $('#mission'), line = $('p', mission);
+(function split(node) {
+  [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) n.replaceWith(...n.textContent.split(/(\s+)/).map(t => { if (!t.trim()) return t; const s = document.createElement('span'); s.className = 'w'; s.textContent = t; return s; }));
+    else split(n);
+  });
+})(line);
+const ws = $$('.w', line);
+console.assert(ws.length === 15, 'mission sentence should split into 15 words', ws.length);
+function light() {
+  const r = mission.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) || 0));
+  const n = calm ? ws.length : Math.round(Math.min(1, p / .85) * ws.length);   // all lit by 85% so the full line holds for a moment
+  ws.forEach((w, i) => w.classList.toggle('lit', i < n));
+}
+addEventListener('scroll', () => requestAnimationFrame(light), { passive: true }); light();
+</script>
+</body>
+</html>
