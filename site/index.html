@@ -8,7 +8,7 @@
 <meta name="description" content="Inclusive, culturally responsive therapy for children, teens, adults, couples and families across New York.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   :root { --forest: #2f4a3c; --teal: #1f4f50; --sage: #a9b8a0; --cream: #f7f2e9; --beige: #ebe2d2; --gold: #b89a5a; --pale-gold: #e6d3a3; --ink: #1f2a24; --arch: 999px 999px 14px 14px; }
   * { box-sizing: border-box; margin: 0; }
@@ -17,7 +17,7 @@
   /* faint paper grain over everything */
   body::before { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  h1, h2, h3, .serif { font-family: Fraunces, Georgia, serif; font-weight: 300; line-height: 1.04; letter-spacing: -.02em; }
+  h1, h2, h3, .serif { font-family: Newsreader, Georgia, serif; font-weight: 300; line-height: 1.04; letter-spacing: -.02em; }
   h1 { font-size: clamp(46px, 7.4vw, 112px); }
   h2 { font-size: clamp(38px, 5.4vw, 78px); }
   em { font-style: italic; }
@@ -34,14 +34,14 @@
   header { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 24px 6vw; opacity: 0; transition: opacity .9s, padding .4s, background .4s, box-shadow .4s; }
   .ready header { opacity: 1; }
   .past header { padding: 10px 6vw; background: rgba(247,242,233,.9); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(31,42,36,.08); }
-  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: Fraunces, serif; font-size: 18px; line-height: 1.05; letter-spacing: .06em; text-transform: uppercase; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: Newsreader, serif; font-size: 18px; line-height: 1.05; letter-spacing: .06em; text-transform: uppercase; }
   .logo svg { width: 38px; height: 38px; stroke: var(--gold); fill: none; stroke-width: 1.6; transition: width .4s, height .4s; }
   .past .logo svg { width: 30px; height: 30px; }
   nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; padding: 10px 22px; border-radius: 999px; background: rgba(247,242,233,.82); backdrop-filter: blur(8px); transition: background .4s; }
   .past nav { background: transparent; backdrop-filter: none; }
   nav a { text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .3s; }
   nav a:hover { background-size: 100% 1px; }
-  @media (max-width: 860px) { nav { display: none; } }
+  @media (max-width: 860px) { nav a:not(:last-child) { display: none; } nav { padding: 8px 18px; } }
 
   /* hero: the walk-in plays once, the words arrive, then the room keeps gently moving */
   #hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #2b3a31; }
@@ -94,10 +94,11 @@
     .spec.live .srow.on { opacity: 1; }
     .srow.on h3 { transform: translateX(14px); color: var(--forest); font-style: italic; }
   }
-  @media (max-width: 900px) { .two, .spec { grid-template-columns: 1fr; align-items: start; } .frame { display: none; } }
+  @media (max-width: 900px) { .two, .spec { grid-template-columns: 1fr; align-items: start; } .frame { display: none; } .srow .arch { aspect-ratio: 1; max-width: 300px; } }
 
   /* mission: one sentence, lit word by word as you scroll through it */
   #mission { background: var(--forest); color: var(--cream); height: 260vh; padding: 0; }
+  @media (max-width: 900px) { #mission { height: 190vh; } }
   #mission .pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: center; }
   #mission p { font-size: clamp(34px, 6vw, 96px); max-width: 15em; }
   #mission .w { opacity: .16; transition: opacity .5s; }
@@ -112,7 +113,7 @@
   #team .arch img { object-position: 50% 30%; }
   ol.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: clamp(26px, 3vw, 48px); margin-top: clamp(44px, 6vw, 90px); counter-reset: s; }
   ol.steps li { counter-increment: s; border-top: 1px solid rgba(184,154,90,.55); padding-top: 18px; }
-  ol.steps li::before { content: counter(s); display: block; font: italic 300 64px/1 Fraunces, serif; color: var(--gold); margin-bottom: 18px; }
+  ol.steps li::before { content: counter(s); display: block; font: italic 300 64px/1 Newsreader, serif; color: var(--gold); margin-bottom: 18px; }
   ol.steps h3 { font-size: 28px; margin-bottom: 6px; }
   #insurance { background: var(--beige); }
   #contact { background: var(--teal); color: var(--cream); }
@@ -283,7 +284,7 @@ const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Hero: play the walk-in once, bring the words in near the end, then cross-fade to the gently moving room.
-// Upright screens get the upright clip and hold its last frame; wide screens get the wide clip, then the loop.
+// Upright screens get the upright clip and loop, wide screens the wide pair.
 const hero = $('#hero'), walk = $('.walk'), loop = $('.loop'), tall = matchMedia('(max-aspect-ratio: 4/5)').matches;
 hero.classList.toggle('tall', tall);
 if (tall) $('.still').src = 'media/room-tall.jpg';
@@ -293,7 +294,7 @@ const still = () => { hero.classList.add('static'); words(); };           // no 
 if (calm) still();
 else {
   walk.addEventListener('timeupdate', () => { if (walk.currentTime > walk.duration - 1.2) words(); });
-  walk.addEventListener('ended', () => { words(); if (tall) return; loop.src = 'media/loop.mp4'; loop.play().then(() => hero.classList.add('alive')).catch(() => {}); });
+  walk.addEventListener('ended', () => { words(); loop.src = tall ? 'media/loop-tall.mp4' : 'media/loop.mp4'; loop.play().then(() => hero.classList.add('alive')).catch(() => {}); });
   walk.addEventListener('error', still);
   walk.play().catch(still);                                                // autoplay blocked (e.g. Low Power Mode)
 }
