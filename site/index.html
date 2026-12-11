@@ -41,7 +41,19 @@
   .past nav { background: transparent; backdrop-filter: none; }
   nav a { text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .3s; }
   nav a:hover { background-size: 100% 1px; }
-  @media (max-width: 860px) { nav a:not(:last-child) { display: none; } nav { padding: 8px 18px; } }
+  .menu { display: none; }
+  /* phones: always a solid bar so the logo reads over the hero, with a drop-down menu */
+  @media (max-width: 860px) {
+    header, .past header { padding: 10px 6vw; background: rgba(247,242,233,.94); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(31,42,36,.08); }
+    .logo svg { width: 30px; height: 30px; }
+    .menu { display: grid; gap: 6px; width: 44px; height: 44px; margin-right: -10px; padding: 0 10px; place-content: center; border: 0; background: none; cursor: pointer; }
+    .menu i { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: transform .3s; }
+    .open .menu i:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .open .menu i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    nav, .past nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 6vw 18px; border-radius: 0; background: var(--cream); box-shadow: 0 12px 24px rgba(31,42,36,.12); }
+    .open nav { display: flex; }
+    nav a { padding: 15px 0; font: 300 26px/1 Newsreader, serif; border-bottom: 1px solid rgba(184,154,90,.4); background: none; }
+  }
 
   /* hero: the walk-in plays once, the words arrive, then the room keeps gently moving */
   #hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #2b3a31; }
@@ -157,7 +169,8 @@
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 38V20a15 15 0 0 1 30 0v18M11 38V21a9 9 0 0 1 18 0v17M17 38V22a3 3 0 0 1 6 0v16"/></svg>
     <span>The Wellspace<br>Collective</span>
   </a>
-  <nav aria-label="Main">
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  <nav id="nav" aria-label="Main">
     <a href="#about">About</a><a href="#specialties">Specialties</a><a href="#team">Team</a><a href="#insurance">Insurance</a><a href="#contact">Contact</a>
   </nav>
 </header>
@@ -285,6 +298,11 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Hero: play the walk-in once, bring the words in near the end, then cross-fade to the gently moving room.
 // Upright screens get the upright clip and loop, wide screens the wide pair.
+// phone menu: the button opens it; picking a link or pressing Escape closes it
+const head = $('header'), menu = $('.menu'), shut = open => menu.setAttribute('aria-expanded', head.classList.toggle('open', open));
+menu.addEventListener('click', () => shut(!head.classList.contains('open')));
+$('#nav').addEventListener('click', e => e.target.closest('a') && shut(false));
+addEventListener('keydown', e => e.key === 'Escape' && shut(false));
 const hero = $('#hero'), walk = $('.walk'), loop = $('.loop'), tall = matchMedia('(max-aspect-ratio: 4/5)').matches;
 hero.classList.toggle('tall', tall);
 if (tall) $('.still').src = 'media/room-tall.jpg';
