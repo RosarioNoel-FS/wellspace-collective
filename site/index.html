@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Wellspace Collective — Space to heal. Room to grow.</title>
-<meta name="claude:search" content="Website draft for The Wellspace Collective, a therapy practice in New York. A short video walks through a door into a sunlit room, then the page scrolls through specialties, a mission statement, the team, how it works, insurance and a contact form. Warm cream, green and gold design with serif headings. A therapist website mock-up.">
+<meta name="claude:search" content="Website draft for The Wellspace Collective, a therapy practice in New York. A short video walks through a door into a sunlit room, then the page scrolls through specialties, two kinds of sessions with prices, a short quiz that suggests where to start, a mission statement, the team, how it works, insurance and a contact form. Warm cream, green and gold design with serif headings. A therapist website mock-up.">
 <meta name="description" content="Inclusive, culturally responsive therapy for children, teens, adults, couples and families across New York.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,6 +108,50 @@
   }
   @media (max-width: 900px) { .two, .spec { grid-template-columns: 1fr; align-items: start; } .frame { display: none; } .srow .arch { aspect-ratio: 1; max-width: 300px; } }
 
+  /* services: switch between the two kinds of session, open a focus area, or take the short quiz */
+  #services { background: var(--beige); }
+  #services h2 { font-size: clamp(32px, 4.3vw, 62px); }
+  .tabs { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--cream); margin: clamp(34px, 4vw, 56px) 0; max-width: 100%; }
+  .tabs button { font: 500 16px/1 "DM Sans", sans-serif; padding: 14px 26px; border-radius: 999px; border: 0; background: none; color: var(--forest); cursor: pointer; transition: background .3s, color .3s; }
+  .tabs button[aria-pressed=true] { background: var(--forest); color: var(--cream); }
+  .panel { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
+  .panel[hidden] { display: none; }
+  .panel h3 { font-size: clamp(30px, 3.4vw, 48px); margin-bottom: 14px; }
+  .panel h4 { font: italic 300 24px/1.2 Newsreader, serif; margin: 30px 0 14px; }
+  details { border-top: 1px solid rgba(184,154,90,.55); }
+  details:last-of-type { border-bottom: 1px solid rgba(184,154,90,.55); }
+  .areas { margin-top: 30px; }
+  summary { list-style: none; cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font: 300 clamp(22px, 2.2vw, 28px)/1.15 Newsreader, serif; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); font-size: 28px; line-height: .8; }
+  details[open] summary::after { content: "\2013"; }
+  details > div { padding: 0 0 22px; max-width: 34em; }
+  .ticks { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 12px; }
+  .ticks li { padding-left: 28px; position: relative; }
+  .ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--gold); }
+  .price { background: var(--cream); border-radius: 24px; padding: clamp(24px, 3vw, 38px); position: sticky; top: 96px; }
+  .price .per { font: 300 56px/1 Newsreader, serif; }
+  .price .per small { font: 400 17px/1 "DM Sans", sans-serif; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+  .plans div { border: 1px solid rgba(184,154,90,.55); border-radius: 16px; padding: 16px; font-size: 15px; line-height: 1.35; }
+  .plans b { display: block; font: 300 36px/1.1 Newsreader, serif; margin-top: 6px; }
+  .plans .best { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+  .plans i { font-style: normal; font-size: 13px; color: var(--pale-gold); }
+  .quiz { margin-top: clamp(50px, 7vw, 100px); background: var(--forest); color: var(--cream); border-radius: 28px; padding: clamp(26px, 5vw, 64px); scroll-margin-top: 90px; }
+  .quiz h3 { font-size: clamp(28px, 3.2vw, 44px); max-width: 20em; outline: 0; }
+  .quiz p { margin-top: 12px; max-width: 34em; }
+  .quiz .note { font-size: 14px; opacity: .8; margin-top: 22px; }
+  .bar { height: 4px; background: rgba(255,255,255,.18); border-radius: 4px; margin-bottom: 26px; max-width: 640px; }
+  .bar i { display: block; height: 100%; background: var(--pale-gold); border-radius: 4px; transition: width .4s; }
+  .opts { display: grid; gap: 10px; margin-top: 24px; max-width: 640px; }
+  .opts button { text-align: left; font: 400 17px/1.4 "DM Sans", sans-serif; padding: 16px 20px; border-radius: 14px; border: 1px solid rgba(230,211,163,.45); background: transparent; color: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
+  .opts button:hover { background: rgba(255,255,255,.08); border-color: var(--pale-gold); }
+  .quiz .row { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 26px; }
+  .quiz .btn { background: var(--pale-gold); border-color: var(--pale-gold); color: var(--ink); }
+  .quiz .btn:hover { background: var(--cream); }
+  .quiz .back { background: none; border: 0; padding: 10px 0; color: var(--pale-gold); font: 500 16px/1 "DM Sans", sans-serif; text-decoration: underline; cursor: pointer; }
+  @media (max-width: 900px) { .panel { grid-template-columns: 1fr; } .price { position: static; } .tabs { display: flex; } .tabs button { flex: 1; padding: 14px 10px; font-size: 15px; } #services h2 .l { display: inline; } }
+
   /* mission: one sentence, lit word by word as you scroll through it */
   #mission { background: var(--forest); color: var(--cream); height: 260vh; padding: 0; }
   @media (max-width: 900px) { #mission { height: 190vh; } }
@@ -171,7 +215,7 @@
   </a>
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
   <nav id="nav" aria-label="Main">
-    <a href="#about">About</a><a href="#specialties">Specialties</a><a href="#team">Team</a><a href="#insurance">Insurance</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#specialties">Specialties</a><a href="#services">Services</a><a href="#team">Team</a><a href="#insurance">Insurance</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -216,6 +260,50 @@
         <div class="arch open"><img loading="lazy" src="media/s-identity.jpg" alt="A handwoven throw draped over a soft armchair"></div></div>
     </div>
     <div class="frame" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2><span class="l">You have a subscription for</span><span class="l">your favorite shows, why not</span><span class="l">your <em>mental health?</em></span></h2>
+    <p class="lead rv" style="margin-top:24px; max-width:30em">A simple, affordable membership for consistent care, practical tools and real progress, on your terms.</p>
+    <div class="tabs" role="group" aria-label="Type of session">
+      <button type="button" data-k="focus" aria-pressed="true">Focused Sessions</button><button type="button" data-k="therapy" aria-pressed="false">Psychotherapy</button>
+    </div>
+    <div class="panel" id="p-focus">
+      <div>
+        <h3>Focused Sessions</h3>
+        <p class="lead">Targeted, goal-oriented support with practical tools you can use right away. Choose the focus that fits.</p>
+        <div class="areas">
+        <details><summary>ADHD &amp; Executive Functioning</summary><div><p>Build focus, organization, time management and follow-through.</p><ul class="ticks"><li>Planning and prioritizing</li><li>Task initiation and completion</li><li>Managing distractions</li><li>Creating routines</li></ul></div></details>
+        <details><summary>Autism &amp; Social Communication</summary><div><p>Strengthen social skills, self-advocacy and meaningful connections.</p><ul class="ticks"><li>Social interaction and communication</li><li>Navigating school, work or social settings</li><li>Self-advocacy and confidence</li><li>Managing sensory and emotional needs</li></ul></div></details>
+        <details><summary>Emotional Regulation &amp; Coping</summary><div><p>Manage stress, anxiety and big emotions with practical strategies.</p><ul class="ticks"><li>Identifying and understanding emotions</li><li>Healthy coping and calming strategies</li><li>Managing anxiety and overwhelm</li><li>Building emotional flexibility</li></ul></div></details>
+        <details><summary>Goal Setting &amp; Life Coaching</summary><div><p>Clarify your goals, build motivation and create a step-by-step plan.</p><ul class="ticks"><li>Identifying priorities and values</li><li>Setting realistic, measurable goals</li><li>Overcoming barriers</li><li>Building consistency and accountability</li></ul></div></details>
+        <details><summary>Chronic Illness &amp; Health Support</summary><div><p>Navigate the emotional impact of health challenges, manage stress and access helpful resources.</p><ul class="ticks"><li>Coping with the emotional impact of a diagnosis</li><li>Stress and symptom management</li><li>Balancing health, work and daily life</li><li>Connecting to community and support resources</li></ul></div></details>
+        </div>
+      </div>
+      <div class="price">
+        <p class="per">$80 <small>per session</small></p>
+        <p>45-minute appointments</p>
+        <div class="plans"><div>2 sessions a month<b>$160</b></div><div class="best">4 sessions a month<b>$300</b><i>Save $20</i></div></div>
+        <a class="btn" href="#contact">Get started</a>
+      </div>
+    </div>
+    <div class="panel" id="p-therapy" hidden>
+      <div>
+        <h3>Psychotherapy &amp; Processing</h3>
+        <p class="lead">Deeper support for lasting change. Individual therapy that gives you the space to explore, heal and grow. We work together to understand what's getting in the way, build healthier coping skills and create meaningful, lasting change.</p>
+        <h4>This may be right for you if you want to</h4>
+        <ul class="ticks"><li>Manage anxiety, depression or overwhelming stress</li><li>Process past experiences and current challenges</li><li>Build emotional insight and self-confidence</li><li>Improve relationships and communication</li><li>Set and work toward personal goals</li></ul>
+      </div>
+      <div class="price">
+        <p class="per">$55 <small>per session</small></p>
+        <p>45-minute appointments</p>
+        <div class="plans"><div>Twice monthly<br>2 sessions<b>$110</b></div><div class="best">Weekly<br>4 sessions<b>$220</b></div></div>
+        <a class="btn" href="#contact">Get started</a>
+      </div>
+    </div>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
   </div>
 </section>
 
@@ -286,7 +374,7 @@
 <footer><div class="wrap">
   <div class="cols">
     <div><p class="serif">Space to heal.<br><em>Room to grow.</em></p></div>
-    <ul><li><a href="#about">About</a></li><li><a href="#specialties">Specialties</a></li><li><a href="#team">Team</a></li><li><a href="#insurance">Insurance</a></li><li><a href="#contact">Contact</a></li></ul>
+    <ul><li><a href="#about">About</a></li><li><a href="#specialties">Specialties</a></li><li><a href="#services">Services</a></li><li><a href="#team">Team</a></li><li><a href="#insurance">Insurance</a></li><li><a href="#contact">Contact</a></li></ul>
     <div><p>Online therapy across New York</p></div>
   </div>
   <p class="fine">© 2026 The Wellspace Collective. If you are in crisis, call or text 988.</p>
@@ -326,6 +414,42 @@ rows.forEach((r, i) => { r.addEventListener('mouseenter', () => pick(i)); r.addE
 const mid = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pick(rows.indexOf(e.target)); }), { rootMargin: '-48% 0px -48%' });
 rows.forEach(r => mid.observe(r));
 spec.classList.add('live'); pick(0);
+
+// Services: switch between the two kinds of session.
+const tabs = $$('.tabs button'), panels = $$('.panel');
+const show = k => { tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.k === k)); panels.forEach(p => p.hidden = p.id !== 'p-' + k); };
+tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.k)));
+
+// Quiz: five questions, each answer leans toward focused sessions (f), psychotherapy (p) or both (b).
+// Nothing is stored or sent; the answers live only in this array.
+const Q = [
+  ['What is your main goal right now?', [['Build specific skills, like focus, organization or communication', 'f'], ['Process emotions, past experiences or life challenges', 'p'], ['A mix of both', 'b'], ["I'm not sure yet", 'b']]],
+  ['Do you have past experiences or life events that feel unresolved?', [["Yes, and I'd like space to process and heal", 'p'], ["A little, and I'm open to exploring it", 'b'], ["No, I'm mainly looking for tools for current challenges", 'f']]],
+  ['Which style of support do you prefer?', [['Structured and goal-oriented, with activities and check-ins', 'f'], ['An open space to talk, explore and gain insight', 'p'], ['A balance of both', 'b']]],
+  ['Would worksheets and practical tools help you?', [['Yes, definitely', 'f'], ['Maybe', 'b'], ['Not really', 'p']]],
+  ['Are you looking for short-term support or deeper, ongoing therapy?', [['Short-term and goal-focused (1 to 3 months)', 'f'], ['Deeper, ongoing therapy (3 months or more)', 'p'], ["I'm open to either", 'b']]],
+];
+const ROUTES = {
+  focus: ['Focused Sessions', 'A skills-based, goal-oriented approach with practical tools and resources may be the best place for you to start.'],
+  therapy: ['Psychotherapy & Processing', 'A supportive space to explore your experiences, process emotions and create lasting change may be the best place for you to start.'],
+  both: ['A combined approach', 'A mix of practical strategies and space for deeper exploration may suit you. We can work out the right balance together in a consultation.'],
+};
+const route = a => { const n = k => a.filter(x => x === k).length, d = n('f') - n('p'); return Math.abs(d) < 2 ? 'both' : d > 0 ? 'focus' : 'therapy'; };
+console.assert(route([...'fffff']) === 'focus' && route([...'pppbb']) === 'therapy' && route([...'fpbbb']) === 'both', 'quiz routing');
+const quiz = $('#quiz'), note = '<p class="note">This is guidance to help you explore options, not a diagnosis or clinical evaluation. Your answers are not saved or sent anywhere.</p>';
+let ans = null;
+function draw(moved) {
+  if (!ans) quiz.innerHTML = '<h3>Not sure which fits? Find your Wellspace.</h3><p>Five quick questions, about a minute, and a suggested place to start.</p><div class="row"><button class="btn" data-a="start">Get started</button></div>' + note;
+  else if (ans.length < Q.length) { const [q, o] = Q[ans.length];
+    quiz.innerHTML = `<div class="bar"><i style="width:${(ans.length + 1) / Q.length * 100}%"></i></div><p>Question ${ans.length + 1} of ${Q.length}</p><h3 tabindex="-1">${q}</h3><div class="opts">${o.map(([t, v]) => `<button data-v="${v}">${t}</button>`).join('')}</div>${ans.length ? '<div class="row"><button class="back" data-a="back">Back</button></div>' : ''}`; }
+  else { const k = route(ans), [t, d] = ROUTES[k]; if (k !== 'both') show(k);
+    quiz.innerHTML = `<p>Your suggested starting route</p><h3 tabindex="-1">${t.replace('&', '&amp;')}</h3><p>${d}</p><div class="row"><a class="btn" href="#contact">Schedule a consultation</a><button class="back" data-a="start">Retake the questions</button></div>` + note; }
+  if (moved) { $('h3', quiz).focus({ preventScroll: true }); quiz.scrollIntoView({ block: 'nearest' }); }
+}
+quiz.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a === 'start') ans = []; else if (b.dataset.a === 'back') ans.pop(); else ans.push(b.dataset.v);
+  draw(true); });
+draw();
 
 // Mission: split the sentence into words and light them as the section scrolls through.
 const mission = $('#mission'), line = $('p', mission);
