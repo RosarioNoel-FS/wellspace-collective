@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Wellspace Collective — Space to heal. Room to grow.</title>
-<meta name="claude:search" content="Website draft for The Wellspace Collective, a therapy practice in New York. A short video walks through a door into a sunlit room, then the page scrolls through specialties, two kinds of sessions with prices, a short quiz that suggests where to start, a mission statement, the team, how it works, insurance and a contact form. Warm cream, green and gold design with serif headings. A therapist website mock-up.">
+<title>Wellspace Therapy Co — Space to heal. Room to grow.</title>
+<meta name="claude:search" content="Website draft for Wellspace Therapy Co, a therapy practice in New York. A short video walks through a door into a sunlit room, then the page scrolls through specialties, two kinds of sessions with prices, a short quiz that suggests where to start, a mission statement, the team, how it works, insurance and a contact form. Warm cream, green and gold design with serif headings. A therapist website mock-up.">
 <meta name="description" content="Inclusive, culturally responsive therapy for children, teens, adults, couples and families across New York.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
   :root { --forest: #2f4a3c; --teal: #1f4f50; --sage: #a9b8a0; --cream: #f7f2e9; --beige: #ebe2d2; --gold: #b89a5a; --pale-gold: #e6d3a3; --ink: #1f2a24; --arch: 999px 999px 14px 14px; }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--ink); font: 17px/1.65 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { transition: background-color 1.1s; background: var(--cream); color: var(--ink); font: 17px/1.65 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   /* faint paper grain over everything */
   body::before { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -55,6 +55,17 @@
     nav a { padding: 15px 0; font: 300 26px/1 Newsreader, serif; border-bottom: 1px solid rgba(184,154,90,.4); background: none; }
   }
 
+  /* music: never starts by itself; this button plays and pauses it. The quiet level and fades are baked into the file. */
+  .sound { position: fixed; z-index: 30; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(184,154,90,.6); background: rgba(247,242,233,.94); backdrop-filter: blur(10px); color: var(--forest); font: 500 14px/1 "DM Sans", sans-serif; cursor: pointer; box-shadow: 0 10px 24px -12px rgba(31,42,36,.5); opacity: 0; transition: opacity .9s, background .3s, color .3s; }
+  .ready .sound { opacity: 1; }
+  .sound[aria-pressed=true] { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+  .sound i { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+  .sound i::before, .sound i::after, .sound b { content: ""; width: 3px; height: 5px; border-radius: 2px; background: currentColor; }
+  .sound[aria-pressed=true] i > *, .sound[aria-pressed=true] i::before, .sound[aria-pressed=true] i::after { animation: bars 1.1s ease-in-out infinite alternate; }
+  .sound[aria-pressed=true] b { animation-delay: -.4s; } .sound[aria-pressed=true] i::after { animation-delay: -.8s; }
+  @keyframes bars { to { height: 14px; } }
+  @media (max-width: 860px) { .sound { right: 12px; bottom: 12px; width: 46px; padding: 0; justify-content: center; } .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
   /* hero: the walk-in plays once, the words arrive, then the room keeps gently moving */
   #hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #2b3a31; }
   #hero video, #hero .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
@@ -89,68 +100,101 @@
   .arch { border-radius: var(--arch); overflow: hidden; aspect-ratio: 3/4; background: var(--beige); }
   .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  /* specialties: big rows on the left, the matching photo held on the right */
-  .spec { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 7vw, 120px); align-items: start; }
-  .spec h2 { margin-bottom: clamp(36px, 5vw, 70px); }
-  .srow { border-top: 1px solid rgba(184,154,90,.55); padding: 26px 0 28px; transition: opacity .5s; }
-  .srow:last-of-type { border-bottom: 1px solid rgba(184,154,90,.55); }
-  .srow h3 { font-size: clamp(27px, 3.3vw, 48px); transition: transform .5s cubic-bezier(.2,.7,.2,1), color .5s; }
-  .srow p { margin-top: 8px; max-width: 30em; }
-  .srow .arch { margin-top: 20px; max-width: 420px; }
-  .frame { position: sticky; top: 13vh; height: 74vh; max-height: 720px; aspect-ratio: 3/4; margin-left: auto; border-radius: var(--arch); overflow: hidden; background: var(--beige); }
-  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .9s, transform 1.6s cubic-bezier(.2,.7,.2,1); }
-  .frame img.on { opacity: 1; transform: none; }
-  @media (min-width: 901px) {
-    .srow .arch { display: none; }
-    .spec.live .srow { opacity: .38; }
-    .spec.live .srow.on { opacity: 1; }
-    .srow.on h3 { transform: translateX(14px); color: var(--forest); font-style: italic; }
-  }
-  @media (max-width: 900px) { .two, .spec { grid-template-columns: 1fr; align-items: start; } .frame { display: none; } .srow .arch { aspect-ratio: 1; max-width: 300px; } }
+  /* specialties: a rail of photo cards. Wide screens hold the section still and slide the rail as you scroll;
+     phones swipe it. --p (0 to 1) is set per card by the script and drives the pop-in. */
+  .rail h2 { font-size: clamp(36px, 4.6vw, 66px); margin-bottom: clamp(22px, 3vw, 40px); }
+  .track { display: flex; gap: clamp(14px, 2vw, 26px); list-style: none; margin: 0; padding: 14px 6vw 44px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .card { --p: 1; flex: none; width: min(78vw, 340px); aspect-ratio: 3/4; position: relative; overflow: hidden; border-radius: 26px; background: var(--forest); color: var(--cream); scroll-snap-align: center;
+    opacity: var(--p); transform: translateY(calc((1 - var(--p)) * 120px)) rotate(calc((1 - var(--p)) * 8deg)) scale(calc(.7 + var(--p) * .3)); box-shadow: 0 26px 50px -22px rgba(31,42,36,.55); }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.25) contrast(1.07); transform: scale(calc(1.28 - var(--p) * .28)); }
+  .card .front { position: absolute; inset: auto 0 0; padding: 90px 24px 24px; background: linear-gradient(transparent, rgba(18,28,23,.88)); }
+  .card h3 { font-size: clamp(26px, 2.3vw, 33px); }
+  .card p { margin-top: 6px; font-size: 15px; line-height: 1.45; }
+  .card .more { position: absolute; inset: 0; padding: 26px 24px; background: rgba(47,74,60,.95); display: flex; flex-direction: column; justify-content: flex-end; translate: 0 101%; transition: translate .55s cubic-bezier(.2,.7,.2,1); }
+  .card.open .more { translate: 0; }
+  @media (hover: hover) { .card:hover .more { translate: 0; } }
+  .card .ticks li::before { color: var(--pale-gold); }
+  .flip { position: absolute; z-index: 2; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--cream); color: var(--forest); font: 300 28px/1 Newsreader, serif; cursor: pointer; transition: rotate .4s; }
+  .flip::after { content: ""; position: absolute; inset: -16px -16px -600px -600px; }   /* the whole card is the tap target */
+  .card.open .flip { rotate: 45deg; }
+  .rail.pinned { padding: 0; }
+  .rail.pinned .pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 60px; overflow: clip; }
+  /* pinned: the heading waits on the left and fades as the first card slides over it, so one big card at a time has the stage */
+  .rail.pinned .wrap { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 46vw; padding-right: 0; opacity: var(--h, 1); }
+  .rail.pinned h2 { margin: 0; }
+  .rail.pinned .track { overflow: visible; width: max-content; padding-left: 48vw; transform: translateX(var(--x, 0px)); will-change: transform; }
+  .rail.pinned .card { width: auto; height: min(72vh, 700px); }
+  /* dusk: the page darkens to forest as the membership section arrives (the script sets the class) */
+  body.dusk { background: var(--forest); }
+  #specialties { transition: color 1.1s; }
+  body.dusk #specialties { color: var(--cream); }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; align-items: start; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
 
   /* services: switch between the two kinds of session, open a focus area, or take the short quiz */
-  #services { background: var(--beige); }
-  #services h2 { font-size: clamp(32px, 4.3vw, 62px); }
-  .tabs { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--cream); margin: clamp(34px, 4vw, 56px) 0; max-width: 100%; }
-  .tabs button { font: 500 16px/1 "DM Sans", sans-serif; padding: 14px 26px; border-radius: 999px; border: 0; background: none; color: var(--forest); cursor: pointer; transition: background .3s, color .3s; }
-  .tabs button[aria-pressed=true] { background: var(--forest); color: var(--cream); }
-  .panel { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
-  .panel[hidden] { display: none; }
+  #services { color: var(--cream); }
+  /* the headline gets its own moment: big, and its words settle in one after another */
+  #services h2 { font-size: clamp(38px, 6vw, 92px); padding: 10vh 0 2vh; }
+  /* the three phrases that matter turn gold and underline themselves one after another; the rest steps back */
+  #services h2 .k { transition: color .7s calc(1.1s + var(--k) * .55s), background-size .9s calc(1.1s + var(--k) * .55s) cubic-bezier(.2,.7,.2,1); background: linear-gradient(var(--pale-gold), var(--pale-gold)) 0 96% / 0 2px no-repeat; }
+  #services h2.in .k { color: var(--pale-gold); background-size: 100% 2px; }
+  #services h2 .w { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(5deg); filter: blur(12px); transition: opacity .8s, transform 1s cubic-bezier(.2,.7,.2,1), filter .8s; transition-delay: calc(var(--n) * 75ms); }
+  #services h2.in .w { opacity: .55; transform: none; filter: none; }
+  #services h2.in .k .w { opacity: 1; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: clamp(34px, 4vw, 56px) 0 clamp(40px, 5vw, 70px); }
+  .tabs button { position: relative; display: grid; gap: 8px; align-content: start; text-align: left; padding: clamp(22px, 2.6vw, 34px); padding-right: 64px; border-radius: 26px; border: 1px solid rgba(184,154,90,.55); background: var(--cream); color: var(--ink); font: 400 16px/1.45 "DM Sans", sans-serif; cursor: pointer; transition: translate .4s cubic-bezier(.2,.7,.2,1), background .4s, color .4s, box-shadow .4s; }
+  .tabs b { font: 300 clamp(28px, 3vw, 44px)/1.05 Newsreader, serif; letter-spacing: -.02em; }
+  .tabs i { font-style: normal; font-weight: 600; margin-top: 6px; }
+  .tabs button::after { content: "\2713"; position: absolute; top: 22px; right: 22px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(184,154,90,.7); color: transparent; transition: background .3s, color .3s; }
+  .tabs button:hover { translate: 0 -4px; box-shadow: 0 18px 34px -18px rgba(31,42,36,.4); }
+  .tabs button[aria-pressed=true] { background: var(--pale-gold); border-color: var(--pale-gold); translate: 0 -8px; box-shadow: 0 26px 44px -20px rgba(0,0,0,.6); }
+  .tabs button[aria-pressed=true]::after { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+  .build { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
+  .panel { animation: pop .5s both; }
   .panel h3 { font-size: clamp(30px, 3.4vw, 48px); margin-bottom: 14px; }
   .panel h4 { font: italic 300 24px/1.2 Newsreader, serif; margin: 30px 0 14px; }
-  details { border-top: 1px solid rgba(184,154,90,.55); }
-  details:last-of-type { border-bottom: 1px solid rgba(184,154,90,.55); }
-  .areas { margin-top: 30px; }
-  summary { list-style: none; cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font: 300 clamp(22px, 2.2vw, 28px)/1.15 Newsreader, serif; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--gold); font-size: 28px; line-height: .8; }
-  details[open] summary::after { content: "\2013"; }
-  details > div { padding: 0 0 22px; max-width: 34em; }
+  /* focus areas: six plain rows, each with a line icon; a row opens to show what it covers (one open at a time) */
+  .stack { margin-top: 34px; display: grid; gap: 12px; }
+  .stack details { background: var(--cream); color: var(--ink); border-radius: 22px; transition: translate .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
+  .stack details:hover, .stack details[open] { translate: 0 -3px; box-shadow: 0 22px 36px -22px rgba(0,0,0,.6); }
+  .stack summary { display: flex; align-items: center; gap: 18px; padding: 18px 22px; list-style: none; cursor: pointer; border-radius: 22px; }
+  .stack summary::-webkit-details-marker { display: none; }
+  .stack summary::after { content: "+"; margin-left: auto; font: 300 30px/1 Newsreader, serif; color: var(--gold); transition: rotate .4s; }
+  .stack [open] summary::after { rotate: 45deg; }
+  .stack i { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--forest); color: var(--pale-gold); transition: background .4s, color .4s; }
+  .stack [open] i { background: var(--pale-gold); color: var(--forest); }
+  .stack b { display: block; font: 300 clamp(22px, 2vw, 28px)/1.1 Newsreader, serif; letter-spacing: -.01em; }
+  .stack small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; opacity: .8; }
+  .stack .ticks { margin: 0; padding: 0 22px 22px 98px; font-size: 15px; line-height: 1.4; animation: pop .45s both; }
+  @media (max-width: 600px) { .stack summary { gap: 14px; padding: 16px; } .stack i { width: 48px; height: 48px; } .stack .ticks { padding: 0 16px 18px; } }
   .ticks { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 12px; }
   .ticks li { padding-left: 28px; position: relative; }
   .ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--gold); }
-  .price { background: var(--cream); border-radius: 24px; padding: clamp(24px, 3vw, 38px); position: sticky; top: 96px; }
-  .price .per { font: 300 56px/1 Newsreader, serif; }
+  .price { background: var(--cream); color: var(--ink); border-radius: 26px; padding: clamp(24px, 3vw, 38px); position: sticky; top: 96px; box-shadow: 0 26px 50px -30px rgba(31,42,36,.5); }
+  .price h3 { font-size: clamp(28px, 2.8vw, 38px); }
+  .count { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 6px; }
+  .count button { font: 300 34px/1 Newsreader, serif; padding: 16px 0; border-radius: 18px; border: 1px solid rgba(184,154,90,.55); background: none; color: var(--forest); cursor: pointer; transition: background .3s, color .3s, scale .3s; }
+  .count button[aria-pressed=true] { background: var(--forest); border-color: var(--forest); color: var(--cream); scale: 1.04; }
+  .price .per { font: 300 clamp(60px, 6vw, 84px)/1 Newsreader, serif; margin: 22px 0 8px; font-variant-numeric: tabular-nums; }
   .price .per small { font: 400 17px/1 "DM Sans", sans-serif; }
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
-  .plans div { border: 1px solid rgba(184,154,90,.55); border-radius: 16px; padding: 16px; font-size: 15px; line-height: 1.35; }
-  .plans b { display: block; font: 300 36px/1.1 Newsreader, serif; margin-top: 6px; }
-  .plans .best { background: var(--forest); border-color: var(--forest); color: var(--cream); }
-  .plans i { font-style: normal; font-size: 13px; color: var(--pale-gold); }
-  .quiz { margin-top: clamp(50px, 7vw, 100px); background: var(--forest); color: var(--cream); border-radius: 28px; padding: clamp(26px, 5vw, 64px); scroll-margin-top: 90px; }
-  .quiz h3 { font-size: clamp(28px, 3.2vw, 44px); max-width: 20em; outline: 0; }
+  .price .btn { margin-top: 22px; }
+  .save { display: inline-block; font-style: normal; font-weight: 600; font-size: 14px; padding: 3px 12px; margin-left: 6px; border-radius: 999px; background: var(--pale-gold); animation: pop .45s both; }
+  /* the "sounds like me" deck: swipe or tap through six cards to a suggested starting route */
+  .quiz { margin-top: clamp(50px, 7vw, 100px); background: var(--teal); color: var(--cream); border-radius: 28px; padding: clamp(26px, 5vw, 64px); scroll-margin-top: 90px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
+  .quiz h3 { font-size: clamp(28px, 3.2vw, 44px); outline: 0; }
   .quiz p { margin-top: 12px; max-width: 34em; }
   .quiz .note { font-size: 14px; opacity: .8; margin-top: 22px; }
-  .bar { height: 4px; background: rgba(255,255,255,.18); border-radius: 4px; margin-bottom: 26px; max-width: 640px; }
-  .bar i { display: block; height: 100%; background: var(--pale-gold); border-radius: 4px; transition: width .4s; }
-  .opts { display: grid; gap: 10px; margin-top: 24px; max-width: 640px; }
-  .opts button { text-align: left; font: 400 17px/1.4 "DM Sans", sans-serif; padding: 16px 20px; border-radius: 14px; border: 1px solid rgba(230,211,163,.45); background: transparent; color: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
-  .opts button:hover { background: rgba(255,255,255,.08); border-color: var(--pale-gold); }
-  .quiz .row { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 26px; }
-  .quiz .btn { background: var(--pale-gold); border-color: var(--pale-gold); color: var(--ink); }
-  .quiz .btn:hover { background: var(--cream); }
-  .quiz .back { background: none; border: 0; padding: 10px 0; color: var(--pale-gold); font: 500 16px/1 "DM Sans", sans-serif; text-decoration: underline; cursor: pointer; }
-  @media (max-width: 900px) { .panel { grid-template-columns: 1fr; } .price { position: static; } .tabs { display: flex; } .tabs button { flex: 1; padding: 14px 10px; font-size: 15px; } #services h2 .l { display: inline; } #services h2 .l::after { content: " "; } }
+  .say { background: var(--cream); color: var(--ink); border-radius: 24px; padding: clamp(24px, 3vw, 40px); min-height: 250px; display: grid; align-content: center; justify-items: start; margin-bottom: 22px; box-shadow: 0 12px 0 -5px rgba(247,242,233,.5), 0 24px 0 -10px rgba(247,242,233,.25); animation: pop .4s both; transition: transform .28s, opacity .28s; }
+  .say h3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; }
+  .say .btn { margin-top: 22px; }
+  .swipe { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .swipe.held { transition: none; cursor: grabbing; }
+  .quiz .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 18px; }
+  .pick { flex: 1; font: 500 16px/1 "DM Sans", sans-serif; padding: 16px 18px; border-radius: 999px; border: 1px solid var(--pale-gold); background: none; color: var(--cream); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+  .pick.yes, .pick:hover { background: var(--pale-gold); color: var(--ink); }
+  .quiz .back { background: none; border: 0; padding: 10px 0; color: inherit; font: 500 16px/1 "DM Sans", sans-serif; text-decoration: underline; cursor: pointer; }
+  @media (max-width: 900px) { .build, .tabs, .quiz { grid-template-columns: 1fr; } .price { position: static; } #services h2 .l { display: inline; } #services h2 .l::after { content: " "; } }
 
   /* mission: one sentence, lit word by word as you scroll through it */
   #mission { background: var(--forest); color: var(--cream); height: 260vh; padding: 0; }
@@ -167,10 +211,27 @@
 
   #team .arch { max-width: 460px; }
   #team .arch img { object-position: 50% 30%; }
-  ol.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: clamp(26px, 3vw, 48px); margin-top: clamp(44px, 6vw, 90px); counter-reset: s; }
-  ol.steps li { counter-increment: s; border-top: 1px solid rgba(184,154,90,.55); padding-top: 18px; }
-  ol.steps li::before { content: counter(s); display: block; font: italic 300 64px/1 Newsreader, serif; color: var(--gold); margin-bottom: 18px; }
-  ol.steps h3 { font-size: 28px; margin-bottom: 6px; }
+  /* four steps as a journey: a gold line draws across as you scroll and links four medallions */
+  ol.steps { list-style: none; padding: 0; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(26px, 3vw, 48px); margin-top: clamp(44px, 6vw, 90px); counter-reset: s; }
+  ol.steps::before { content: ""; position: absolute; top: 48px; left: 48px; right: 12%; height: 1px; background: var(--gold); transform-origin: 0 0; }
+  ol.steps li { counter-increment: s; position: relative; }
+  ol.steps i { position: relative; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--forest); color: var(--pale-gold); margin-bottom: 26px; box-shadow: 0 0 0 10px var(--cream), 0 22px 34px -16px rgba(31,42,36,.6); }
+  ol.steps i::after { content: counter(s); position: absolute; top: -4px; right: -4px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); border: 1px solid var(--gold); color: var(--ink); font: italic 400 18px/1 Newsreader, serif; }
+  ol.steps li:last-child i { background: var(--pale-gold); color: var(--forest); }
+  ol.steps svg, .stack svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .stack svg { width: 28px; height: 28px; }
+  /* the eye is led 1, 2, 3, 4: each medallion hops in turn, then the run rests and repeats */
+  ol.steps i { animation: hop 5.2s calc(var(--s) * .42s) infinite; }
+  @keyframes hop { 0%, 14%, 100% { translate: 0; scale: 1; } 5% { translate: 0 -20px; scale: 1.12; } 10% { translate: 0 3px; scale: .97; } }
+  ol.steps h3 { font-size: clamp(28px, 2.6vw, 38px); margin-bottom: 6px; }
+  @media (max-width: 900px) {
+    ol.steps { grid-template-columns: 1fr; gap: 34px; }
+    ol.steps::before { top: 40px; bottom: 60px; left: 36px; right: auto; width: 1px; height: auto; }
+    ol.steps li { display: grid; grid-template-columns: 72px 1fr; column-gap: 22px; align-items: center; }
+    ol.steps i { width: 72px; height: 72px; margin: 0; grid-row: span 2; }
+    ol.steps svg { width: 30px; height: 30px; }
+    ol.steps h3 { align-self: end; margin: 0; } ol.steps p { align-self: start; }
+  }
   #insurance { background: var(--beige); }
   #contact { background: var(--teal); color: var(--cream); }
   form { display: grid; gap: 22px; }
@@ -193,9 +254,15 @@
   /* scroll motion (browsers without scroll timelines simply show everything in place) */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
+      ol.steps::before { animation: draw linear both; animation-timeline: view(); animation-range: entry 30% cover 45%; }
+      @keyframes draw { from { scale: 0; } }
       .rv, h2 .l { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 50%; }
       h2 .l:nth-child(2) { animation-range: entry 15% entry 60%; }
       h2 .l:nth-child(3) { animation-range: entry 25% entry 70%; }
+      #services h2 .l { animation: none; }
+      ol.steps li:nth-child(2) { animation-range: entry 22% entry 67%; }
+      ol.steps li:nth-child(3) { animation-range: entry 39% entry 84%; }
+      ol.steps li:nth-child(4) { animation-range: entry 56% entry 100%; }
       .arch.open { animation: open linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
       .arch.open img { animation: drift linear both; animation-timeline: view(); scale: 1.18; }
       @keyframes rise { from { opacity: 0; transform: translateY(46px); } }
@@ -203,15 +270,15 @@
       @keyframes drift { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
     }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
 <header>
-  <a class="logo" href="#hero" aria-label="The Wellspace Collective, home">
+  <a class="logo" href="#hero" aria-label="Wellspace Therapy Co, home">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 38V20a15 15 0 0 1 30 0v18M11 38V21a9 9 0 0 1 18 0v17M17 38V22a3 3 0 0 1 6 0v16"/></svg>
-    <span>The Wellspace<br>Collective</span>
+    <span>Wellspace<br>Therapy Co</span>
   </a>
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
   <nav id="nav" aria-label="Main">
@@ -236,74 +303,93 @@
   <div class="wrap two">
     <h2><span class="l">A therapy space</span><span class="l">that sees the</span><span class="l"><em>full you.</em></span></h2>
     <div class="rv">
-      <p class="lead">The Wellspace Collective is a group therapy practice offering culturally responsive, affirming and personal care.</p>
+      <p class="lead">Wellspace Therapy Co is a group therapy practice offering culturally responsive, affirming and personal care.</p>
       <p style="margin-top:16px">Diverse backgrounds, identities, abilities and life experiences are respected and celebrated here. Our care is compassionate, collaborative and grounded in evidence.</p>
     </div>
   </div>
 </section>
 
-<section id="specialties" style="padding-top:0">
-  <div class="wrap spec">
-    <div>
-      <h2><span class="l">Support for life's</span><span class="l">many <em>chapters.</em></span></h2>
-      <div class="srow" tabindex="0"><h3>Anxiety &amp; Depression</h3><p>Relief, balance and renewed hope.</p>
-        <div class="arch open"><img loading="lazy" src="media/s-calm.jpg" alt="Morning light and leaf shadows on a linen curtain"></div></div>
-      <div class="srow" tabindex="0"><h3>ADHD &amp; Executive Functioning</h3><p>Build focus, organization and confidence.</p>
-        <div class="arch open"><img loading="lazy" src="media/s-focus.jpg" alt="A tidy wooden table with a laptop, notebook and pen"></div></div>
-      <div class="srow" tabindex="0"><h3>Children &amp; Parenting</h3><p>Support for children, teens and the whole family.</p>
-        <div class="arch open"><img loading="lazy" src="media/s-kids.jpg" alt="A children's corner with picture books and a soft toy rabbit"></div></div>
-      <div class="srow" tabindex="0"><h3>Trauma &amp; Healing</h3><p>Process, rebuild and reclaim a sense of safety.</p>
-        <div class="arch open"><img loading="lazy" src="media/s-mug.jpg" alt="Hands holding a warm mug of tea under a knitted blanket"></div></div>
-      <div class="srow" tabindex="0"><h3>Couples Therapy</h3><p>Strengthen connection, communication and trust.</p>
-        <div class="arch open"><img loading="lazy" src="media/s-couples.jpg" alt="Two armchairs turned toward each other in morning light"></div></div>
-      <div class="srow" tabindex="0"><h3>Cultural Identity &amp; Life Transitions</h3><p>Navigate identity, belonging, change and what's next.</p>
-        <div class="arch open"><img loading="lazy" src="media/s-identity.jpg" alt="A handwoven throw draped over a soft armchair"></div></div>
-    </div>
-    <div class="frame" aria-hidden="true"></div>
+<section id="specialties" class="rail" style="padding-top:0">
+  <div class="pin">
+    <div class="wrap"><h2><span class="l">Support for life's</span><span class="l">many <em>chapters.</em></span></h2></div>
+    <ul class="track">
+      <li class="card"><img loading="lazy" src="media/s-calm.jpg" alt="Morning light and leaf shadows on a linen curtain">
+        <div class="front"><h3>Anxiety &amp; Depression</h3><p>Relief, balance and renewed hope.</p></div>
+        <div class="more"><h3>Anxiety &amp; Depression</h3><ul class="ticks"><li>Worry, panic and racing thoughts</li><li>Low mood and motivation</li><li>Stress and burnout</li><li>Sleep and daily routines</li></ul></div>
+        <button class="flip" type="button" aria-expanded="false" aria-label="Anxiety &amp; Depression: what this covers">+</button></li>
+      <li class="card"><img loading="lazy" src="media/s-focus.jpg" alt="A tidy wooden table with a laptop, notebook and pen">
+        <div class="front"><h3>ADHD &amp; Executive Functioning</h3><p>Build focus, organization and confidence.</p></div>
+        <div class="more"><h3>ADHD &amp; Executive Functioning</h3><ul class="ticks"><li>Focus and follow-through</li><li>Planning and time management</li><li>Strategies for school and work</li><li>Routines that stick</li></ul></div>
+        <button class="flip" type="button" aria-expanded="false" aria-label="ADHD &amp; Executive Functioning: what this covers">+</button></li>
+      <li class="card"><img loading="lazy" src="media/s-kids.jpg" alt="A children's corner with picture books and a soft toy rabbit">
+        <div class="front"><h3>Children &amp; Parenting</h3><p>Support for children, teens and the whole family.</p></div>
+        <div class="more"><h3>Children &amp; Parenting</h3><ul class="ticks"><li>Big feelings and behavior</li><li>School and friendship challenges</li><li>Support for parents</li><li>Teens and family communication</li></ul></div>
+        <button class="flip" type="button" aria-expanded="false" aria-label="Children &amp; Parenting: what this covers">+</button></li>
+      <li class="card"><img loading="lazy" src="media/s-mug.jpg" alt="Hands holding a warm mug of tea under a knitted blanket">
+        <div class="front"><h3>Trauma &amp; Healing</h3><p>Process, rebuild and reclaim a sense of safety.</p></div>
+        <div class="more"><h3>Trauma &amp; Healing</h3><ul class="ticks"><li>Processing past experiences</li><li>Feeling safe and grounded</li><li>Grief and loss</li><li>Rebuilding trust</li></ul></div>
+        <button class="flip" type="button" aria-expanded="false" aria-label="Trauma &amp; Healing: what this covers">+</button></li>
+      <li class="card"><img loading="lazy" src="media/s-couples.jpg" alt="Two armchairs turned toward each other in morning light">
+        <div class="front"><h3>Couples Therapy</h3><p>Strengthen connection, communication and trust.</p></div>
+        <div class="more"><h3>Couples Therapy</h3><ul class="ticks"><li>Communication and conflict</li><li>Rebuilding trust</li><li>Changes you face together</li><li>Closeness and connection</li></ul></div>
+        <button class="flip" type="button" aria-expanded="false" aria-label="Couples Therapy: what this covers">+</button></li>
+      <li class="card"><img loading="lazy" src="media/s-identity.jpg" alt="A handwoven throw draped over a soft armchair">
+        <div class="front"><h3>Cultural Identity &amp; Life Transitions</h3><p>Navigate identity, belonging, change and what's next.</p></div>
+        <div class="more"><h3>Cultural Identity &amp; Life Transitions</h3><ul class="ticks"><li>Identity and belonging</li><li>Family and cultural expectations</li><li>Career and life changes</li><li>Living between cultures</li></ul></div>
+        <button class="flip" type="button" aria-expanded="false" aria-label="Cultural Identity &amp; Life Transitions: what this covers">+</button></li>
+    </ul>
   </div>
 </section>
 
 <section id="services">
   <div class="wrap">
-    <h2><span class="l">You have a subscription for</span><span class="l">your favorite shows, why not</span><span class="l">your <em>mental health?</em></span></h2>
+    <h2><span class="l">You have a <span class="k" style="--k:0">subscription</span> for</span><span class="l">your <span class="k" style="--k:1">favorite shows,</span> why not</span><span class="l">your <em class="k" style="--k:2">mental health?</em></span></h2>
     <p class="lead rv" style="margin-top:24px; max-width:30em">A simple, affordable membership for consistent care, practical tools and real progress, on your terms.</p>
-    <div class="tabs" role="group" aria-label="Type of session">
-      <button type="button" data-k="focus" aria-pressed="true">Focused Sessions</button><button type="button" data-k="therapy" aria-pressed="false">Psychotherapy</button>
+    <div class="tabs rv" role="group" aria-label="Choose your path">
+      <button type="button" data-k="focus" aria-pressed="true"><b>Focused Sessions</b><span>Skills and practical tools for one specific goal.</span><i>From $75 a session</i></button>
+      <button type="button" data-k="therapy" aria-pressed="false"><b>Psychotherapy</b><span>Space to explore, heal and make lasting change.</span><i>$55 a session</i></button>
     </div>
+    <div class="build">
+    <div>
     <div class="panel" id="p-focus">
-      <div>
         <h3>Focused Sessions</h3>
         <p class="lead">Targeted, goal-oriented support with practical tools you can use right away. Choose the focus that fits.</p>
-        <div class="areas">
-        <details><summary>ADHD &amp; Executive Functioning</summary><div><p>Build focus, organization, time management and follow-through.</p><ul class="ticks"><li>Planning and prioritizing</li><li>Task initiation and completion</li><li>Managing distractions</li><li>Creating routines</li></ul></div></details>
-        <details><summary>Autism &amp; Social Communication</summary><div><p>Strengthen social skills, self-advocacy and meaningful connections.</p><ul class="ticks"><li>Social interaction and communication</li><li>Navigating school, work or social settings</li><li>Self-advocacy and confidence</li><li>Managing sensory and emotional needs</li></ul></div></details>
-        <details><summary>Emotional Regulation &amp; Coping</summary><div><p>Manage stress, anxiety and big emotions with practical strategies.</p><ul class="ticks"><li>Identifying and understanding emotions</li><li>Healthy coping and calming strategies</li><li>Managing anxiety and overwhelm</li><li>Building emotional flexibility</li></ul></div></details>
-        <details><summary>Goal Setting &amp; Life Coaching</summary><div><p>Clarify your goals, build motivation and create a step-by-step plan.</p><ul class="ticks"><li>Identifying priorities and values</li><li>Setting realistic, measurable goals</li><li>Overcoming barriers</li><li>Building consistency and accountability</li></ul></div></details>
-        <details><summary>Chronic Illness &amp; Health Support</summary><div><p>Navigate the emotional impact of health challenges, manage stress and access helpful resources.</p><ul class="ticks"><li>Coping with the emotional impact of a diagnosis</li><li>Stress and symptom management</li><li>Balancing health, work and daily life</li><li>Connecting to community and support resources</li></ul></div></details>
+        <div class="stack">
+        <details name="focus"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg></i><span><b>ADHD &amp; Executive Functioning</b><small>Build focus, organization, time management and follow-through.</small></span></summary>
+          <ul class="ticks"><li>Planning and prioritizing</li><li>Task initiation and completion</li><li>Managing distractions</li><li>Creating routines</li></ul></details>
+        <details name="focus"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.500 5h11v7.500H8L5 15v-2.500H3.500z"/><path d="M17 9.500h3.500V17H19v2.500L16 17h-5v-2"/></svg></i><span><b>Autism &amp; Social Communication</b><small>Strengthen social skills, self-advocacy and meaningful connections.</small></span></summary>
+          <ul class="ticks"><li>Social interaction and communication</li><li>Navigating school, work or social settings</li><li>Self-advocacy and confidence</li><li>Managing sensory and emotional needs</li></ul></details>
+        <details name="focus"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></i><span><b>Emotional Regulation &amp; Coping</b><small>Manage stress, anxiety and big emotions with practical strategies.</small></span></summary>
+          <ul class="ticks"><li>Identifying and understanding emotions</li><li>Healthy coping and calming strategies</li><li>Managing anxiety and overwhelm</li><li>Building emotional flexibility</li></ul></details>
+        <details name="focus"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></i><span><b>Goal Setting &amp; Life Coaching</b><small>Clarify your goals, build motivation and create a step-by-step plan.</small></span></summary>
+          <ul class="ticks"><li>Identifying priorities and values</li><li>Setting realistic, measurable goals</li><li>Overcoming barriers</li><li>Building consistency and accountability</li></ul></details>
+        <details name="focus"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19.500s-7-4.300-7-9.500a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.200-7 9.500-7 9.500z"/></svg></i><span><b>Chronic Illness &amp; Health Support</b><small>Navigate the emotional impact of health challenges, manage stress and access helpful resources.</small></span></summary>
+          <ul class="ticks"><li>Coping with the emotional impact of a diagnosis</li><li>Stress and symptom management</li><li>Balancing health, work and daily life</li><li>Connecting to community and support resources</li></ul></details>
+        <details name="focus"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/><path d="M12 3.500V6M12 18v2.500M3.500 12H6M18 12h2.500M6 6l1.800 1.800M16.200 16.200L18 18M18 6l-1.800 1.800M7.800 16.200L6 18"/></svg></i><span><b>Confidence &amp; Self-Esteem</b><small>Quiet the inner critic, trust your own voice and build a steadier sense of self-worth.</small></span></summary>
+          <ul class="ticks"><li>Challenging negative self-talk</li><li>Recognizing strengths and wins</li><li>Setting boundaries and speaking up</li><li>Building self-compassion</li></ul></details>
         </div>
-      </div>
-      <div class="price">
-        <p class="per">$80 <small>per session</small></p>
-        <p>45-minute appointments</p>
-        <div class="plans"><div>2 sessions a month<b>$160</b></div><div class="best">4 sessions a month<b>$300</b><i>Save $20</i></div></div>
-        <a class="btn" href="#contact">Get started</a>
-      </div>
     </div>
     <div class="panel" id="p-therapy" hidden>
-      <div>
         <h3>Psychotherapy &amp; Processing</h3>
         <p class="lead">Deeper support for lasting change. Individual therapy that gives you the space to explore, heal and grow. We work together to understand what's getting in the way, build healthier coping skills and create meaningful, lasting change.</p>
         <h4>This may be right for you if you want to</h4>
         <ul class="ticks"><li>Manage anxiety, depression or overwhelming stress</li><li>Process past experiences and current challenges</li><li>Build emotional insight and self-confidence</li><li>Improve relationships and communication</li><li>Set and work toward personal goals</li></ul>
-      </div>
-      <div class="price">
-        <p class="per">$55 <small>per session</small></p>
-        <p>45-minute appointments</p>
-        <div class="plans"><div>Twice monthly<br>2 sessions<b>$110</b></div><div class="best">Weekly<br>4 sessions<b>$220</b></div></div>
-        <a class="btn" href="#contact">Get started</a>
-      </div>
     </div>
-    <div class="quiz" id="quiz" aria-live="polite"></div>
+    </div>
+    <div class="price">
+      <h3>Build your month</h3>
+      <p>How many 45-minute sessions a month?</p>
+      <div class="count" role="group" aria-label="Sessions a month"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="4">4</button></div>
+      <p class="per"><span id="m-total" aria-hidden="true">$160</span> <small>a month</small></p>
+      <p id="m-line" aria-live="polite"></p>
+      <a class="btn" href="#contact">Get started</a>
+    </div>
+    </div>
+    <div class="quiz" id="quiz">
+      <div><h3>Not sure which fits? Find your Wellspace.</h3><p>Six cards, about a minute. Swipe right if it sounds like you, left if it doesn't.</p>
+        <p class="note">This is guidance to help you explore options, not a diagnosis or clinical evaluation. Your answers are not saved or sent anywhere.</p></div>
+      <div id="deck" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
@@ -322,7 +408,7 @@
 
 <section id="team">
   <div class="wrap two" style="align-items:center">
-    <div class="arch open"><img loading="lazy" src="media/founder.jpg" alt="The founder of The Wellspace Collective, smiling, in an office with plants and books"></div>
+    <div class="arch open"><img loading="lazy" src="media/founder.jpg" alt="The founder of Wellspace Therapy Co, smiling, in an office with plants and books"></div>
     <div>
       <h2><span class="l">Find a therapist</span><span class="l">who fits <em>you.</em></span></h2>
       <p class="lead rv" style="margin-top:24px">Our team is growing. We are bringing together clinicians with different backgrounds and specialties so you can find someone who truly understands you.</p>
@@ -334,10 +420,10 @@
   <div class="wrap">
     <h2><span class="l">A simple way</span><span class="l">to get <em>started.</em></span></h2>
     <ol class="steps">
-      <li class="rv"><h3>Connect</h3><p>Reach out through the form or book a consultation.</p></li>
-      <li class="rv"><h3>Match</h3><p>We learn what you need and match you with a therapist who fits.</p></li>
-      <li class="rv"><h3>Begin</h3><p>Start therapy online, in a safe and supportive space.</p></li>
-      <li class="rv"><h3>Grow</h3><p>Build insight, resilience and tools that last.</p></li>
+      <li class="rv" style="--s:0"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10.5L6 20v-4H4z"/></svg></i><h3>Connect</h3><p>Reach out through the form or book a consultation.</p></li>
+      <li class="rv" style="--s:1"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></i><h3>Match</h3><p>We learn what you need and match you with a therapist who fits.</p></li>
+      <li class="rv" style="--s:2"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="9.5" rx="1"/><path d="M3 18.5h18"/></svg></i><h3>Begin</h3><p>Start therapy online, in a safe and supportive space.</p></li>
+      <li class="rv" style="--s:3"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5V11M12 13c0-3.2-2.2-5.5-6.5-5.5C5.500 10.700 7.700 13 12 13zM12 10.500c0-3.200 2.200-5.500 6.500-5.500 0 3.200-2.200 5.500-6.500 5.500z"/></svg></i><h3>Grow</h3><p>Build insight, resilience and tools that last.</p></li>
     </ol>
   </div>
 </section>
@@ -377,9 +463,11 @@
     <ul><li><a href="#about">About</a></li><li><a href="#specialties">Specialties</a></li><li><a href="#services">Services</a></li><li><a href="#team">Team</a></li><li><a href="#insurance">Insurance</a></li><li><a href="#contact">Contact</a></li></ul>
     <div><p>Online therapy across New York</p></div>
   </div>
-  <p class="fine">© 2026 The Wellspace Collective. If you are in crisis, call or text 988.</p>
+  <p class="fine">© 2026 Wellspace Therapy Co. If you are in crisis, call or text 988.</p>
 </div></footer>
 
+<button class="sound" type="button" aria-pressed="false"><i aria-hidden="true"><b></b></i><span>Play calming music</span></button>
+<audio id="calm" src="media/calm.mp3" loop preload="none"></audio>
 <script>
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -406,28 +494,58 @@ else {
 }
 new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-80px 0px 0px' }).observe(hero);
 
-// Specialties: each row's photo is copied into the held frame; hovering, focusing or scrolling to a row shows its photo.
-const spec = $('.spec'), rows = $$('.srow'), frame = $('.frame');
-const shots = rows.map(r => { const im = $('img', r).cloneNode(); im.alt = ''; im.loading = 'eager'; frame.append(im); return im; });
-const pick = i => { rows.forEach((r, j) => r.classList.toggle('on', j === i)); shots.forEach((s, j) => s.classList.toggle('on', j === i)); };
-rows.forEach((r, i) => { r.addEventListener('mouseenter', () => pick(i)); r.addEventListener('focus', () => pick(i)); });
-const mid = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pick(rows.indexOf(e.target)); }), { rootMargin: '-48% 0px -48%' });
-rows.forEach(r => mid.observe(r));
-spec.classList.add('live'); pick(0);
+// Specialties rail. Wide screens: the section is as tall as the rail is long, and scrolling down slides the rail sideways.
+// Phones and reduced motion: a plain swipe row. Either way each card gets --p, how far it has arrived (0 to 1).
+const services = $('#services'), rail = $('#specialties'), track = $('.track'), cards = $$('.card'), wide = matchMedia('(min-width: 901px)');
+const unit = v => Math.min(1, Math.max(0, v));
+let travel = 0;
+function slide() {
+  const x = travel ? Math.min(travel, Math.max(0, -rail.getBoundingClientRect().top)) : track.scrollLeft;
+  const v = (innerHeight - track.getBoundingClientRect().top) / (innerHeight * .5);        // how far the rail has risen into view
+  track.style.setProperty('--x', -x + 'px');
+  rail.style.setProperty('--h', travel ? 1 - unit(x / (innerWidth * .25)) : 1);
+  const s = services.getBoundingClientRect(); document.body.classList.toggle('dusk', s.top < innerHeight * .85 && s.bottom > 0);
+  cards.forEach((c, i) => c.style.setProperty('--p', calm ? 1 : Math.min(unit((innerWidth - c.offsetLeft + x - 40) / (innerWidth * .3)), unit(v - Math.min(i, 3) * .12)).toFixed(3)));
+}
+function fit() {
+  const pin = wide.matches && !calm;
+  rail.classList.toggle('pinned', pin);
+  travel = pin ? Math.max(0, track.scrollWidth - innerWidth) : 0;
+  rail.style.height = pin ? `calc(100vh + ${travel}px)` : '';
+  slide();
+}
+addEventListener('resize', fit); track.addEventListener('scroll', slide, { passive: true }); fit();
+cards.forEach(c => { const b = $('.flip', c);
+  b.addEventListener('click', () => b.setAttribute('aria-expanded', c.classList.toggle('open')));
+  // keyboard: tabbing to a card that is off to the side scrolls the page until it is in view
+  b.addEventListener('focus', () => { const x = c.offsetLeft + parseFloat(getComputedStyle(track).getPropertyValue('--x') || 0);
+    if (travel && (x < 0 || x + c.offsetWidth > innerWidth)) scrollTo({ top: rail.offsetTop + unit((c.offsetLeft - innerWidth * .06) / travel) * travel }); }); });
 
-// Services: switch between the two kinds of session.
-const tabs = $$('.tabs button'), panels = $$('.panel');
-const show = k => { tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.k === k)); panels.forEach(p => p.hidden = p.id !== 'p-' + k); };
+// Services: pick a path, then build your month. The prices live here and nowhere else.
+const PRICE = { focus: { 1: 80, 2: 160, 4: 300 }, therapy: { 1: 55, 2: 110, 4: 220 } }, NAME = { focus: 'Focused Sessions', therapy: 'Psychotherapy' };
+const tabs = $$('.tabs button'), panels = $$('.panel'), counts = $$('.count button'), total = $('#m-total');
+let path = 'focus', per = 2, was = 160;
+function month() {
+  const t = PRICE[path][per], save = PRICE[path][1] * per - t, from = was, t0 = performance.now(); was = t;
+  counts.forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === per));
+  $('#m-line').innerHTML = `${NAME[path]}: ${per} session${per > 1 ? 's' : ''} at $${t / per} each` + (save ? ` <i class="save">Save $${save}</i>` : '');
+  if (calm || from === t) return total.textContent = '$' + t;
+  (function roll(now) { const p = unit((now - t0) / 450); total.textContent = '$' + Math.round(from + (t - from) * (1 - (1 - p) ** 3)); if (p < 1 && was === t) requestAnimationFrame(roll); })(t0);
+}
+const show = k => { path = k; tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.k === k)); panels.forEach(p => p.hidden = p.id !== 'p-' + k); month(); };
 tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.k)));
+counts.forEach(b => b.addEventListener('click', () => { per = +b.dataset.n; month(); }));
+month();
 
-// Quiz: five questions, each answer leans toward focused sessions (f), psychotherapy (p) or both (b).
+// Deck: six statements, each leaning toward focused sessions (f) or psychotherapy (p). "That's me" counts it, "Not really" doesn't.
 // Nothing is stored or sent; the answers live only in this array.
 const Q = [
-  ['What is your main goal right now?', [['Build specific skills, like focus, organization or communication', 'f'], ['Process emotions, past experiences or life challenges', 'p'], ['A mix of both', 'b'], ["I'm not sure yet", 'b']]],
-  ['Do you have past experiences or life events that feel unresolved?', [["Yes, and I'd like space to process and heal", 'p'], ["A little, and I'm open to exploring it", 'b'], ["No, I'm mainly looking for tools for current challenges", 'f']]],
-  ['Which style of support do you prefer?', [['Structured and goal-oriented, with activities and check-ins', 'f'], ['An open space to talk, explore and gain insight', 'p'], ['A balance of both', 'b']]],
-  ['Would worksheets and practical tools help you?', [['Yes, definitely', 'f'], ['Maybe', 'b'], ['Not really', 'p']]],
-  ['Are you looking for short-term support or deeper, ongoing therapy?', [['Short-term and goal-focused (1 to 3 months)', 'f'], ['Deeper, ongoing therapy (3 months or more)', 'p'], ["I'm open to either", 'b']]],
+  ['I want practical tools I can start using this week.', 'f'],
+  ["There are things from my past I'd like space to work through.", 'p'],
+  ['I like structure: a plan, clear goals and check-ins.', 'f'],
+  ["I'd rather have an open space to talk and understand myself.", 'p'],
+  ["I'm looking for short-term help with one specific challenge.", 'f'],
+  ['I want deeper, ongoing support.', 'p'],
 ];
 const ROUTES = {
   focus: ['Focused Sessions', 'A skills-based, goal-oriented approach with practical tools and resources may be the best place for you to start.'],
@@ -435,30 +553,51 @@ const ROUTES = {
   both: ['A combined approach', 'A mix of practical strategies and space for deeper exploration may suit you. We can work out the right balance together in a consultation.'],
 };
 const route = a => { const n = k => a.filter(x => x === k).length, d = n('f') - n('p'); return Math.abs(d) < 2 ? 'both' : d > 0 ? 'focus' : 'therapy'; };
-console.assert(route([...'fffff']) === 'focus' && route([...'pppbb']) === 'therapy' && route([...'fpbbb']) === 'both', 'quiz routing');
-const quiz = $('#quiz'), note = '<p class="note">This is guidance to help you explore options, not a diagnosis or clinical evaluation. Your answers are not saved or sent anywhere.</p>';
-let ans = null;
+console.assert(route(['f', '', 'f', '', 'f', '']) === 'focus' && route(['', 'p', '', 'p', 'f', 'p']) === 'therapy' && route(['f', 'p', 'f', 'p', 'f', 'p']) === 'both' && route(Array(6).fill('')) === 'both', 'deck routing');
+const quiz = $('#quiz'), deck = $('#deck');
+let ans = null, busy = false, held = null;
 function draw(moved) {
-  if (!ans) quiz.innerHTML = '<h3>Not sure which fits? Find your Wellspace.</h3><p>Five quick questions, about a minute, and a suggested place to start.</p><div class="row"><button class="btn" data-a="start">Get started</button></div>' + note;
-  else if (ans.length < Q.length) { const [q, o] = Q[ans.length];
-    quiz.innerHTML = `<div class="bar"><i style="width:${(ans.length + 1) / Q.length * 100}%"></i></div><p>Question ${ans.length + 1} of ${Q.length}</p><h3 tabindex="-1">${q}</h3><div class="opts">${o.map(([t, v]) => `<button data-v="${v}">${t}</button>`).join('')}</div>${ans.length ? '<div class="row"><button class="back" data-a="back">Back</button></div>' : ''}`; }
+  if (!ans) deck.innerHTML = '<div class="say"><h3>Does this sound like you?</h3><button class="btn" data-a="start">Deal the cards</button></div>';
+  else if (ans.length < Q.length)
+    deck.innerHTML = `<div class="say swipe"><p style="margin:0 0 10px">Card ${ans.length + 1} of ${Q.length}</p><h3 tabindex="-1">${Q[ans.length][0]}</h3></div><div class="row"><button class="pick" data-yes="">Not really</button><button class="pick yes" data-yes="1">That's me</button></div>${ans.length ? '<div class="row"><button class="back" data-a="back">Back one card</button></div>' : ''}`;
   else { const k = route(ans), [t, d] = ROUTES[k]; if (k !== 'both') show(k);
-    quiz.innerHTML = `<p>Your suggested starting route</p><h3 tabindex="-1">${t.replace('&', '&amp;')}</h3><p>${d}</p><div class="row"><a class="btn" href="#contact">Schedule a consultation</a><button class="back" data-a="start">Retake the questions</button></div>` + note; }
-  if (moved) { $('h3', quiz).focus({ preventScroll: true }); quiz.scrollIntoView({ block: 'nearest' }); }
+    deck.innerHTML = `<div class="say"><p style="margin:0 0 10px">Your suggested starting route</p><h3 tabindex="-1">${t.replace('&', '&amp;')}</h3><p>${d}</p><a class="btn" href="#contact">Schedule a consultation</a></div><div class="row"><button class="back" data-a="start">Start over</button></div>`; }
+  if (moved) { $('h3', deck).focus({ preventScroll: true }); quiz.scrollIntoView({ block: 'nearest' }); }
 }
-quiz.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.a === 'start') ans = []; else if (b.dataset.a === 'back') ans.pop(); else ans.push(b.dataset.v);
+// the card flies off to the side it was sent, then the next one is dealt
+function answer(yes) {
+  if (busy || !ans || ans.length >= Q.length) return;
+  const c = $('.swipe', deck); busy = true;
+  c.style.transform = `translateX(${yes ? 130 : -130}%) rotate(${yes ? 14 : -14}deg)`; c.style.opacity = 0;
+  setTimeout(() => { busy = false; ans.push(yes ? Q[ans.length][1] : ''); draw(true); }, calm ? 0 : 260);
+}
+deck.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return;
+  if (b.dataset.a === 'start') ans = []; else if (b.dataset.a === 'back') ans.pop(); else return answer(!!b.dataset.yes);
   draw(true); });
+deck.addEventListener('pointerdown', e => { const c = e.target.closest('.swipe'); if (!c || busy) return; held = { c, x: e.clientX, dx: 0 }; c.classList.add('held'); c.setPointerCapture(e.pointerId); });
+deck.addEventListener('pointermove', e => { if (!held) return; held.dx = e.clientX - held.x; held.c.style.transform = `translateX(${held.dx}px) rotate(${held.dx / 22}deg)`; });
+const drop = () => { if (!held) return; const { c, dx } = held; held = null; c.classList.remove('held'); if (Math.abs(dx) > 90) answer(dx > 0); else c.style.transform = ''; };
+deck.addEventListener('pointerup', drop); deck.addEventListener('pointercancel', drop);
 draw();
+
+// Music: plays only after a tap, pauses on the next one.
+const tune = $('#calm'), snd = $('.sound');
+snd.addEventListener('click', async () => { const on = tune.paused; try { on ? await tune.play() : tune.pause(); } catch { return; }
+  snd.setAttribute('aria-pressed', on); $('span', snd).textContent = on ? 'Pause music' : 'Play calming music'; });
 
 // Mission: split the sentence into words and light them as the section scrolls through.
 const mission = $('#mission'), line = $('p', mission);
-(function split(node) {
+function split(node) {
   [...node.childNodes].forEach(n => {
     if (n.nodeType === 3) n.replaceWith(...n.textContent.split(/(\s+)/).map(t => { if (!t.trim()) return t; const s = document.createElement('span'); s.className = 'w'; s.textContent = t; return s; }));
     else split(n);
   });
-})(line);
+}
+split(line);
+// the membership headline is split the same way; its words settle in one after another the first time it is on screen
+const sub = $('h2', services); split(sub);
+$$('.w', sub).forEach((w, i) => w.style.setProperty('--n', i));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sub.classList.add('in'); o.disconnect(); } }, { threshold: .5 }).observe(sub);
 const ws = $$('.w', line);
 console.assert(ws.length === 15, 'mission sentence should split into 15 words', ws.length);
 function light() {
@@ -466,7 +605,7 @@ function light() {
   const n = calm ? ws.length : Math.round(Math.min(1, p / .85) * ws.length);   // all lit by 85% so the full line holds for a moment
   ws.forEach((w, i) => w.classList.toggle('lit', i < n));
 }
-addEventListener('scroll', () => requestAnimationFrame(light), { passive: true }); light();
+addEventListener('scroll', () => requestAnimationFrame(() => { light(); slide(); }), { passive: true }); light();
 </script>
 </body>
 </html>
