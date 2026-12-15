@@ -123,7 +123,10 @@
   /* pinned: the rail starts part-way across, so the cards arrive from the right one after another */
   .rail.pinned .track { overflow: visible; width: max-content; padding-left: 28vw; transform: translateX(var(--x, 0px)); will-change: transform; }
   .rail.pinned .card { width: auto; height: min(72vh, 700px); }
-  @media (max-width: 900px) { .rail.pinned .pin { height: 100svh; } .rail.pinned .track { padding-left: 11vw; } .rail.pinned .card { width: 78vw; height: auto; } }
+  @media (max-width: 900px) { .rail.pinned .pin { height: 100svh; } .rail.pinned .track { padding-left: 6vw; } .rail.pinned .card { width: 68vw; height: auto; } }
+  /* before the visitor has moved the row it drifts sideways and back by itself, to show there is more to the side */
+  .rail.pinned.rest .track { animation: nudge 3.6s ease-in-out infinite; }
+  @keyframes nudge { 30% { translate: -38px; } 0%, 60%, 100% { translate: 0; } }
   /* dusk: the page darkens to forest as the membership section arrives (the script sets the class) */
   body.dusk { background: var(--forest); }
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; align-items: start; } }
@@ -545,8 +548,8 @@ function slide() {
   rails.forEach(r => { if (r.el.hidden) return;
     const x = r.travel ? Math.min(r.travel, Math.max(0, -r.el.getBoundingClientRect().top) / pace()) : r.track.scrollLeft;
     const v = (innerHeight - r.track.getBoundingClientRect().top) / (innerHeight * .5);        // how far the rail has risen into view
-    r.track.style.setProperty('--x', -x + 'px');
-    r.cards.forEach((c, i) => c.style.setProperty('--p', calm ? 1 : Math.min(unit((innerWidth - c.offsetLeft + x - 40) / (innerWidth * .3)), unit(v - Math.min(i, 3) * .12)).toFixed(3))); });
+    r.track.style.setProperty('--x', -x + 'px'); r.el.classList.toggle('rest', x < 2);
+    r.cards.forEach((c, i) => c.style.setProperty('--p', calm ? 1 : Math.min(unit((innerWidth - c.offsetLeft + x - 40) / (innerWidth * (wide.matches ? .3 : .12))), unit(v - Math.min(i, 3) * .12)).toFixed(3))); });
 }
 function fit() {
   const pin = !calm;
