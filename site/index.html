@@ -317,8 +317,8 @@
     <h2><span class="l">You have a <span class="k" style="--k:0">subscription</span> for</span><span class="l">your <span class="k" style="--k:1">favorite shows,</span> why not</span><span class="l">your <em class="k" style="--k:2">mental health?</em></span></h2>
     <p class="lead rv" style="margin-top:24px; max-width:30em">A simple, affordable membership for consistent care, practical tools and real progress, on your terms.</p>
     <div class="tabs rv" role="group" aria-label="Choose your path">
-      <button type="button" data-k="focus" aria-pressed="true"><b>Focused Sessions</b><span>Skills and practical tools for one specific goal.</span><i>From $75 a session</i></button>
-      <button type="button" data-k="therapy" aria-pressed="false"><b>Psychotherapy &amp; EMDR</b><span>Space to explore, heal and make lasting change.</span><i>$55 a session</i></button>
+      <button type="button" data-k="focus" aria-pressed="true"><b>Focused Sessions</b><span>Skills and practical tools for one specific goal.</span><i>$80 a session</i></button>
+      <button type="button" data-k="therapy" aria-pressed="false"><b>Psychotherapy &amp; EMDR</b><span>Space to explore, heal and make lasting change.</span><i>$100 a session</i></button>
     </div>
     <div class="build">
     <div>
@@ -564,7 +564,7 @@ $$('.card').forEach(c => { const b = $('.flip', c), r = rails.find(r => r.el.con
     if (r.travel && (x < 0 || x + c.offsetWidth > innerWidth)) scrollTo({ top: r.el.getBoundingClientRect().top + scrollY + unit((c.offsetLeft - innerWidth * .28) / r.travel) * r.travel * pace() }); }); });
 
 // Services: pick a path, then build your month. The prices live here and nowhere else.
-const PRICE = { focus: { 1: 80, 2: 160, 4: 300 }, therapy: { 1: 55, 2: 110, 4: 220 } }, NAME = { focus: 'Focused Sessions', therapy: 'Psychotherapy &amp; EMDR' };
+const PRICE = { focus: { 1: 80, 2: 160, 4: 320 }, therapy: { 1: 100, 2: 200, 4: 400 } }, NAME = { focus: 'Focused Sessions', therapy: 'Psychotherapy &amp; EMDR' };
 const tabs = $$('.tabs button'), panels = $$('.panel'), counts = $$('.count button'), total = $('#m-total');
 let path = 'focus', per = 2, was = 160;
 function month() {
