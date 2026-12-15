@@ -546,6 +546,13 @@ function fit() {
   slide();
 }
 addEventListener('resize', fit); rails.forEach(r => r.track.addEventListener('scroll', slide, { passive: true })); fit();
+// Swipe rows (phones) also move on their own, one card every few seconds. They wait while you touch the row or have a card open.
+rails.forEach(r => { let seen = false, hold = 0;
+  new IntersectionObserver(([e]) => seen = e.isIntersecting, { threshold: .5 }).observe(r.track);
+  ['pointerdown', 'touchstart', 'wheel'].forEach(t => r.track.addEventListener(t, () => hold = Date.now() + 6000, { passive: true }));
+  setInterval(() => { if (calm || r.travel || !seen || Date.now() < hold || $('.open', r.track)) return;
+    const mid = r.track.scrollLeft + r.track.clientWidth / 2, i = r.cards.findIndex(c => c.offsetLeft + c.offsetWidth > mid), n = r.cards[(i + 1) % r.cards.length];
+    r.track.scrollTo({ left: n.offsetLeft - (r.track.clientWidth - n.offsetWidth) / 2, behavior: 'smooth' }); }, 3200); });
 $$('.card').forEach(c => { const b = $('.flip', c), r = rails.find(r => r.el.contains(c));
   b.addEventListener('click', () => b.setAttribute('aria-expanded', c.classList.toggle('open')));
   // keyboard: tabbing to a card that is off to the side scrolls the page until it is in view
