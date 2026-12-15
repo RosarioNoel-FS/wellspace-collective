@@ -513,7 +513,8 @@ const head = $('header'), menu = $('.menu'), shut = open => menu.setAttribute('a
 menu.addEventListener('click', () => shut(!head.classList.contains('open')));
 $('#nav').addEventListener('click', e => e.target.closest('a') && shut(false));
 addEventListener('keydown', e => e.key === 'Escape' && shut(false));
-const hero = $('#hero'), walk = $('.walk'), loop = $('.loop'), tall = matchMedia('(max-aspect-ratio: 4/5)').matches;
+const hero = $('#hero'), walk = $('.walk'), loop = $('.loop'), shape = matchMedia('(max-aspect-ratio: 4/5)');
+let tall = shape.matches;
 hero.classList.toggle('tall', tall);
 if (tall) $('.still').src = 'media/room-tall.jpg';
 walk.src = tall ? 'media/walkin-tall.mp4' : 'media/walkin.mp4';
@@ -526,6 +527,11 @@ else {
   walk.addEventListener('error', still);
   walk.play().catch(still);                                                // autoplay blocked (e.g. Low Power Mode)
 }
+// If the window changes shape after loading (a rotated phone, a resized window), switch to the picture made for that shape.
+// Without this the wide room gets cropped hard into an upright window and looks zoomed in on the chair.
+shape.addEventListener('change', () => { tall = shape.matches; hero.classList.toggle('tall', tall);
+  $('.still').src = tall ? 'media/room-tall.jpg' : 'media/room.jpg';
+  if (walk.ended) { loop.src = tall ? 'media/loop-tall.mp4' : 'media/loop.mp4'; loop.play().catch(() => {}); } });
 new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-80px 0px 0px' }).observe(hero);
 
 // Side-scrolling rails (the focus areas today; any .rail works). Wide screens: each rail's block is as tall as the rail is long, and scrolling
