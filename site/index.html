@@ -158,10 +158,10 @@
   #services h2 .k { background: linear-gradient(var(--pale-gold), var(--pale-gold)) 0 94% / 0 3px no-repeat; }
   #services h2 .k { background-size: 100% 3px; }
   @media (prefers-reduced-motion: no-preference) {
-    .boom .pop { opacity: 0; }
-    .boom.go .pop { animation: boom .6s calc(var(--n) * .42s) cubic-bezier(.2, 1.55, .4, 1) both; }
+    .pops .pop { opacity: 0; }
+    .pops.go .pop { animation: boom .6s calc(var(--n) * .42s) cubic-bezier(.2, 1.55, .4, 1) both; }
     #services h2 .k { background-size: 0 3px; transition: background-size 0s; }
-    #services .boom.go .k { background-size: 100% 3px; transition: background-size .9s 2s cubic-bezier(.2,.7,.2,1); }
+    #services .pops.go .k { background-size: 100% 3px; transition: background-size .9s 2s cubic-bezier(.2,.7,.2,1); }
   }
   @keyframes boom { from { opacity: 0; transform: scale(.5); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: clamp(34px, 4vw, 56px) 0 clamp(40px, 5vw, 70px); }
@@ -182,13 +182,19 @@
   .card .more p { font-size: 15px; }
   .card .more .fine { font-size: 13px; font-style: italic; opacity: .85; margin-top: 12px; }
   .panel .tag { font: italic 300 clamp(20px, 1.8vw, 26px)/1.3 Newsreader, serif; color: var(--pale-gold); margin-bottom: 16px; }
-  /* how the two differ: a plain two-column table, gold rules, no boxes */
-  .differ { margin-top: clamp(60px, 8vw, 120px); }
-  .differ h3 { font-size: clamp(30px, 3.4vw, 48px); margin-bottom: clamp(20px, 3vw, 36px); }
-  .differ table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .differ th { text-align: left; font: italic 300 clamp(20px, 2.2vw, 30px)/1.2 Newsreader, serif; color: var(--pale-gold); padding: 0 20px 14px 0; }
-  .differ td { padding: 16px 20px 16px 0; border-top: 1px solid rgba(230,211,163,.35); vertical-align: top; }
-  .differ p { margin-top: 26px; max-width: 46em; opacity: .85; }
+  /* how the two differ: two cards facing each other with an "or" between them; the cards pop in, then their points tick in left, right, left, right */
+  .differ { margin-top: clamp(70px, 9vw, 130px); text-align: center; }
+  .differ h3 { font-size: clamp(34px, 4.6vw, 68px); margin-bottom: clamp(26px, 3.4vw, 46px); }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; text-align: left; }
+  .side { border-radius: 26px; padding: clamp(24px, 3vw, 44px); color: var(--ink); background: var(--cream); box-shadow: 0 34px 60px -28px rgba(0,0,0,.6); }
+  .side + .or + .side { background: var(--pale-gold); }
+  .side h4 { font: 300 clamp(28px, 3vw, 44px)/1.05 Newsreader, serif; letter-spacing: -.02em; margin-bottom: 18px; }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side li { position: relative; padding: 15px 0 15px 36px; border-top: 1px solid rgba(31,42,36,.16); }
+  .side li::before { content: "\2713"; position: absolute; left: 0; top: 15px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--cream); font-size: 12px; }
+  .or { z-index: 1; align-self: start; width: 58px; height: 58px; margin: 34px -17px 0; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--pale-gold); border: 1px solid var(--gold); font: italic 300 22px/1 Newsreader, serif; }
+  @media (max-width: 760px) { .vs { grid-template-columns: 1fr; } .or { justify-self: center; margin: -17px 0; } }
+  .differ > p { margin: 30px auto 0; max-width: 46em; opacity: .85; }
   .ticks { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 12px; }
   .ticks li { padding-left: 28px; position: relative; }
   .ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--gold); }
@@ -337,7 +343,7 @@
 
 <main>
 <section id="about">
-  <div class="wrap boom">
+  <div class="wrap boom pops">
     <h2><span class="pop" style="--n:0">A therapy space</span><span class="pop" style="--n:1">that sees the</span><span class="pop big" style="--n:2"><em>full you.</em></span></h2>
     <p class="lead pop" style="--n:3.3">Wellspace Therapy Co is a group therapy practice offering culturally responsive, affirming and personal care.</p>
     <p class="pop" style="--n:4">Diverse backgrounds, identities, abilities and life experiences are respected and celebrated here. Our care is compassionate, collaborative and grounded in evidence.</p>
@@ -346,7 +352,7 @@
 
 <section id="services">
   <div class="wrap">
-    <h2 class="boom"><span class="pop" style="--n:0">You have a subscription</span><span class="pop" style="--n:1">for your favorite shows,</span><span class="pop b" style="--n:2.3">why not your</span><span class="pop b" style="--n:3.3"><em class="k">mental health?</em></span></h2>
+    <h2 class="boom pops"><span class="pop" style="--n:0">You have a subscription</span><span class="pop" style="--n:1">for your favorite shows,</span><span class="pop b" style="--n:2.3">why not your</span><span class="pop b" style="--n:3.3"><em class="k">mental health?</em></span></h2>
     <p class="lead rv" style="max-width:30em">A simple, affordable membership for consistent care, practical tools and real progress, on your terms.</p>
     <div class="tabs rv" role="group" aria-label="Choose your path">
       <button type="button" data-k="focus" aria-pressed="true"><b>Focused Sessions</b><span>Skills and practical tools for one specific goal.</span><i>$80 a session</i></button>
@@ -444,19 +450,14 @@
       <p id="m-line" aria-live="polite"></p>
       <a class="btn" href="#contact">Get started</a></div>
     </div>
-    <div class="differ rv">
-      <h3>How the two session types differ</h3>
-      <table>
-        <thead><tr><th scope="col">Focused Sessions</th><th scope="col">Psychotherapy &amp; EMDR</th></tr></thead>
-        <tbody>
-          <tr><td>Skills-based and structured</td><td>Exploratory and process-oriented</td></tr>
-          <tr><td>Practical strategies and worksheets</td><td>Deeper emotional and relational work</td></tr>
-          <tr><td>Specific goals and everyday challenges</td><td>Underlying patterns, distress, and life experiences</td></tr>
-          <tr><td>Guided activities and between-session practice</td><td>Individualized clinical treatment</td></tr>
-          <tr><td>Goal-oriented support</td><td>Treatment guided by clinical assessment</td></tr>
-        </tbody>
-      </table>
-      <p>Both approaches may involve evidence-based techniques, coping skills, and emotional exploration. The distinction is the primary focus and depth of treatment, rather than one approach being better than the other.</p>
+    <div class="differ pops" data-at=".2">
+      <h3 class="pop" style="--n:0">How the two session types differ</h3>
+      <div class="vs">
+        <div class="side pop" style="--n:.7"><h4>Focused Sessions</h4><ul><li class="pop" style="--n:1.6">Skills-based and structured</li><li class="pop" style="--n:2.2">Practical strategies and worksheets</li><li class="pop" style="--n:2.8">Specific goals and everyday challenges</li><li class="pop" style="--n:3.4">Guided activities and between-session practice</li><li class="pop" style="--n:4.0">Goal-oriented support</li></ul></div>
+        <i class="or pop" style="--n:1.4" aria-hidden="true">or</i>
+        <div class="side pop" style="--n:1"><h4>Psychotherapy &amp; EMDR</h4><ul><li class="pop" style="--n:1.9">Exploratory and process-oriented</li><li class="pop" style="--n:2.5">Deeper emotional and relational work</li><li class="pop" style="--n:3.1">Underlying patterns, distress, and life experiences</li><li class="pop" style="--n:3.7">Individualized clinical treatment</li><li class="pop" style="--n:4.3">Treatment guided by clinical assessment</li></ul></div>
+      </div>
+      <p class="pop" style="--n:5">Both approaches may involve evidence-based techniques, coping skills, and emotional exploration. The distinction is the primary focus and depth of treatment, rather than one approach being better than the other.</p>
     </div>
     <div class="quiz" id="quiz" aria-live="polite"></div>
   </div>
@@ -676,8 +677,9 @@ function split(node) {
 }
 split(line);
 // the two centred moments start their run once most of the block is on screen, and reset when it has left, so it plays again on return
-const booms = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= .55) e.target.classList.add('go'); else if (!e.isIntersecting) e.target.classList.remove('go'); }), { threshold: [0, .55] });
-$$('.boom').forEach(b => booms.observe(b));
+// (data-at: a block taller than a phone screen can never be 55% visible, so it names a lower share)
+const pops = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= (e.target.dataset.at || .55)) e.target.classList.add('go'); else if (!e.isIntersecting) e.target.classList.remove('go'); }), { threshold: [0, .2, .55] });
+$$('.pops').forEach(b => pops.observe(b));
 const ws = $$('.w', line);
 console.assert(ws.length === 15, 'mission sentence should split into 15 words', ws.length);
 function light() {
